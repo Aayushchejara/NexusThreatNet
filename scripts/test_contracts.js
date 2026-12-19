@@ -10,7 +10,7 @@ const path = require('path');
 
 async function testSmartContracts() {
     console.log('===============================================================');
-    console.log('   ⛓️  NexusThreatNet: On-Chain Smart Contract Integration Test   ');
+    console.log('   NexusThreatNet: On-Chain Smart Contract Integration Test   ');
     console.log('===============================================================\n');
 
     const engine = await NexusThreatEngine.init();
@@ -22,8 +22,8 @@ async function testSmartContracts() {
     if (!fs.existsSync(verifierPath) || !fs.existsSync(ledgerContractPath)) {
         throw new Error('Contract files missing in contracts/ directory.');
     }
-    console.log('[✓] Groth16Verifier.sol verified and present.');
-    console.log('[✓] NexusThreatLedger.sol verified and present.');
+    console.log('[OK] Groth16Verifier.sol verified and present.');
+    console.log('[OK] NexusThreatLedger.sol verified and present.');
 
     // Build sample proof
     const tree = await PoseidonMerkleTree.create(10);
@@ -43,7 +43,7 @@ async function testSmartContracts() {
         epoch: 20261104n
     });
 
-    console.log('[✓] Proof generated successfully.');
+    console.log('[OK] Proof generated successfully.');
 
     // Export Solidity Calldata
     const calldata = engine.exportSolidityCalldata(proofPackage.proof, proofPackage.publicSignals);
@@ -55,10 +55,10 @@ async function testSmartContracts() {
 
     // Verify local verification matches
     const localVerification = await engine.verifyAnonymousThreatProof(proofPackage.proof, proofPackage.publicSignals);
-    console.log(`\n[✓] Mathematical Validation Check: ${localVerification.isValid ? 'PASSED (Pairing Precompile Equivalent)' : 'FAILED'}`);
+    console.log(`\n[OK] Mathematical Validation Check: ${localVerification.isValid ? 'PASSED (Pairing Precompile Equivalent)' : 'FAILED'}`);
 
     console.log('\n===============================================================');
-    console.log('   🎉 CONTRACT VERIFIER & EVM CALLDATA INTEGRATION PASSED!');
+    console.log('   CONTRACT VERIFIER & EVM CALLDATA INTEGRATION PASSED!');
     console.log('===============================================================\n');
 }
 

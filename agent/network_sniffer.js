@@ -132,7 +132,7 @@ class NetworkTrafficSniffer {
         };
 
         this.detectedIntrusions.push(alertEntry);
-        console.log(`\x1b[32m[✓ ZK NETWORK PROOF VERIFIED]\x1b[0m Alert committed in ${alertEntry.verifyTimeMs}ms with zero host IP disclosure.\n`);
+        console.log(`\x1b[32m[OK ZK NETWORK PROOF VERIFIED]\x1b[0m Alert committed in ${alertEntry.verifyTimeMs}ms with zero host IP disclosure.\n`);
         return { isMalicious: true, alertEntry, proofResult };
     }
 

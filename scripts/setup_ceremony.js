@@ -41,9 +41,9 @@ async function main() {
 
         if (fs.existsSync(ptau0)) fs.unlinkSync(ptau0);
         if (fs.existsSync(ptau1)) fs.unlinkSync(ptau1);
-        console.log('[✓] Phase 1 Powers of Tau completed successfully.');
+        console.log('[OK] Phase 1 Powers of Tau completed successfully.');
     } else {
-        console.log('[✓] Using existing Powers of Tau file (pot14_final.ptau).');
+        console.log('[OK] Using existing Powers of Tau file (pot14_final.ptau).');
     }
 
     const circuits = [
@@ -77,18 +77,18 @@ async function main() {
         run(`npx snarkjs zkey export verificationkey "${zkeyFinal}" "${vKeyPath}"`);
 
         if (fs.existsSync(zkey0)) fs.unlinkSync(zkey0);
-        console.log(`[✓] Key generation complete for [${circuit}]. Verification key: ${vKeyPath}`);
+        console.log(`[OK] Key generation complete for [${circuit}]. Verification key: ${vKeyPath}`);
     }
 
     const anonZkey = path.join(BUILD_DIR, 'anonymous_reporter_final.zkey');
     const verifierSol = path.join(ROOT_DIR, 'contracts', 'Verifier.sol');
     if (fs.existsSync(anonZkey)) {
         run(`npx snarkjs zkey export solidityverifier "${anonZkey}" "${verifierSol}"`);
-        console.log(`[✓] Regenerated Solidity Groth16Verifier -> ${verifierSol}`);
+        console.log(`[OK] Regenerated Solidity Groth16Verifier -> ${verifierSol}`);
     }
 
     console.log('\n====================================================');
-    console.log('   ✓ Cryptographic Ceremony Completed Successfully! ');
+    console.log('   OK Cryptographic Ceremony Completed Successfully! ');
     console.log('====================================================');
 }
 

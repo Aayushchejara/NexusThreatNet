@@ -14,7 +14,7 @@ function sleep(ms) {
 
 async function runAutonomousSensorTest() {
     console.log('===============================================================');
-    console.log('   🕵️  NexusThreatNet: Autonomous SOC Sensor & Honeypot Test      ');
+    console.log('   NexusThreatNet: Autonomous SOC Sensor & Honeypot Test      ');
     console.log('===============================================================\n');
 
     const engine = await NexusThreatEngine.init();
@@ -41,7 +41,7 @@ async function runAutonomousSensorTest() {
     });
     await sensor.init();
 
-    console.log('\n[⏳] Establishing P2P link between Sensor and Consortium Node...');
+    console.log('\n[WAIT] Establishing P2P link between Sensor and Consortium Node...');
     await sleep(1500);
 
     // 3. Simulate an adversary executing an RCE exploit against the honeypot
@@ -58,14 +58,14 @@ async function runAutonomousSensorTest() {
     await sleep(2000);
 
     console.log('===============================================================');
-    console.log('   📊 VERIFICATION AUDIT AT CONSORTIUM VERIFIER NODE');
+    console.log('   VERIFICATION AUDIT AT CONSORTIUM VERIFIER NODE');
     console.log('===============================================================');
     console.log(`Consortium Node Block Height: ${consortiumLedger.blocks.length}`);
     console.log(`Spent Nullifiers Recorded:   ${consortiumLedger.spentNullifiers.size}`);
 
     const verifiedThreat = consortiumLedger.getAllThreats()[0];
     if (verifiedThreat) {
-        console.log(`\n[✓] Threat Successfully Verified On-Chain / P2P:`);
+        console.log(`\n[OK] Threat Successfully Verified On-Chain / P2P:`);
         console.log(`    ├── Entry ID: ${verifiedThreat.id}`);
         console.log(`    ├── Nullifier: ${verifiedThreat.nullifier.substring(0, 20)}...`);
         console.log(`    ├── MITRE Tactic: Tactic ID ${verifiedThreat.tacticId}`);
@@ -80,7 +80,7 @@ async function runAutonomousSensorTest() {
     sensor.stop();
     consortiumNode.stop();
     console.log('\n===============================================================');
-    console.log('   🎉 AUTONOMOUS ZERO-KNOWLEDGE SENSOR FULLY OPERATIONAL!');
+    console.log('   AUTONOMOUS ZERO-KNOWLEDGE SENSOR FULLY OPERATIONAL!');
     console.log('===============================================================\n');
     process.exit(0);
 }

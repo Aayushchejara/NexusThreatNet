@@ -109,14 +109,14 @@ async function handleStatus() {
         }
         const cRoot = status.consortiumRoot || '';
         const tRoot = status.threatClusterRoot || '';
-        console.log(`\x1b[32m[✓] Connected to NexusThreatNet Local Node\x1b[0m`);
+        console.log(`\x1b[32m[OK] Connected to NexusThreatNet Local Node\x1b[0m`);
         console.log(`    ├── Node ID:             ${status.nodeName}`);
         console.log(`    ├── Cryptographic Engine:${status.cryptographicProtocol}`);
         console.log(`    ├── Consortium Root:     ${cRoot ? cRoot.substring(0, 24) + '...' : 'N/A'}`);
         console.log(`    ├── Threat Cluster Root: ${tRoot ? tRoot.substring(0, 24) + '...' : 'N/A'}`);
         console.log(`    ├── Total Verified:      ${status.totalVerifiedThreats} proofs`);
         console.log(`    ├── Ledger Height:       ${status.ledgerBlocks} blocks`);
-        console.log(`    └── Ledger Integrity:    ${status.ledgerIntegrity?.valid ? '✅ VALID (CRYPTOGRAPHICALLY VERIFIED)' : '❌ COMPROMISED'}\n`);
+        console.log(`    └── Ledger Integrity:    ${status.ledgerIntegrity?.valid ? 'VALID (CRYPTOGRAPHICALLY VERIFIED)' : 'COMPROMISED'}\n`);
     } catch (e) {
         console.error(`\x1b[31m[!] Node not reachable at http://${API_HOST}:${API_PORT}. Start node with 'npm start'\x1b[0m`);
     }
@@ -138,7 +138,7 @@ async function handleReport(args) {
         });
 
         if (res.success) {
-            console.log(`\x1b[32m[✓] ZK-Proof Generated and Verified!\x1b[0m`);
+            console.log(`\x1b[32m[OK] ZK-Proof Generated and Verified!\x1b[0m`);
             console.log(`    ├── Entry ID:            ${res.entryId}`);
             console.log(`    ├── Prover Execution:    ${res.proofTimeMs}ms`);
             console.log(`    ├── Verification Latency:${res.verificationTimeMs}ms`);
@@ -159,7 +159,7 @@ async function handleQuery(args) {
     try {
         const res = await apiRequest('/api/ioc/blind-query', 'POST', { hashToQuery: hash });
         if (res.matched) {
-            console.log(`\x1b[32m[✓] MATCH CONFIRMED: Indicator exists in verified threat cluster!\x1b[0m`);
+            console.log(`\x1b[32m[OK] MATCH CONFIRMED: Indicator exists in verified threat cluster!\x1b[0m`);
             console.log(`    ├── Verification Latency:${res.verificationTimeMs}ms`);
             console.log(`    ├── Attestation Hash:    ${res.attestationHash.substring(0, 24)}...`);
             console.log(`    └── Leaked Search Data:  ZERO BITS (Blind ZK Intersection)\n`);
@@ -179,7 +179,7 @@ async function handleFleetAudit(args) {
     try {
         const res = await apiRequest('/api/compliance/prove', 'POST', { cveId: cve, auditorNonce: nonce });
         if (res.verified) {
-            console.log(`\x1b[32m[✓] 100% OF FLEET PROVEN COMPLIANT (MATHEMATICAL ZK PROOF)!\x1b[0m`);
+            console.log(`\x1b[32m[OK] 100% OF FLEET PROVEN COMPLIANT (MATHEMATICAL ZK PROOF)!\x1b[0m`);
             console.log(`    ├── Target CVE:          ${res.cveId}`);
             console.log(`    ├── Hosts Audited:       ${res.hostsAudited} production nodes`);
             console.log(`    ├── Prover Latency:      ${res.proofTimeMs}ms`);
@@ -212,7 +212,7 @@ async function handleSOARAudit() {
     console.log(`\x1b[36m[+] Querying Autonomous SOAR Incident Containment Audit Log...\x1b[0m`);
     try {
         const res = await apiRequest('/api/soar/audit');
-        console.log(`\x1b[32m[✓] Retrieved ${res.totalExecutions} Automated Containment Executions\x1b[0m\n`);
+        console.log(`\x1b[32m[OK] Retrieved ${res.totalExecutions} Automated Containment Executions\x1b[0m\n`);
 
         res.auditLog.slice(0, 5).forEach((record, idx) => {
             console.log(`  \x1b[35m[EXECUTION #${idx + 1}]\x1b[0m \x1b[1m${record.executionId}\x1b[0m`);
@@ -252,7 +252,7 @@ async function handleAIAnalyze(threatId) {
     console.log(`\x1b[36m[+] Synthesizing AI Attribution & Kill-Chain Prediction for [${threatId}]...\x1b[0m`);
     try {
         const res = await apiRequest(`/api/threats/${threatId}/ai-analysis`);
-        console.log(`\x1b[32m[✓] AI Attribution Completed!\x1b[0m`);
+        console.log(`\x1b[32m[OK] AI Attribution Completed!\x1b[0m`);
         console.log(`    ├── Target MITRE Tactic:  ${res.tacticName} (Severity ${res.severity}/5)`);
         console.log(`    ├── Primary Attribution:  \x1b[35m${res.attribution.primaryAttribution}\x1b[0m (${Math.round(res.attribution.confidence * 100)}% Confidence)`);
         console.log(`    ├── Timestamp:            ${res.timestamp}\n`);
@@ -272,7 +272,7 @@ async function handleAIAnalyze(threatId) {
 }
 
 async function handleTAXIIInfo() {
-    console.log(`\x1b[32m[✓] OASIS TAXII 2.1 Enterprise Threat Intelligence Server\x1b[0m\n`);
+    console.log(`\x1b[32m[OK] OASIS TAXII 2.1 Enterprise Threat Intelligence Server\x1b[0m\n`);
     console.log(`  Server Endpoints:`);
     console.log(`    ├── TAXII Discovery:   http://${API_HOST}:${API_PORT}/taxii2/`);
     console.log(`    ├── TAXII API Root:    http://${API_HOST}:${API_PORT}/taxii2/api1/`);
@@ -287,7 +287,7 @@ async function handleCanaries() {
     console.log(`\x1b[36m[+] Inspecting Active Honeytoken Deception Traps...\x1b[0m`);
     try {
         const res = await apiRequest('/api/deception/canaries');
-        console.log(`\x1b[32m[✓] Active Honeytokens Deployed (${res.totalCanaries} Decoys Armed)\x1b[0m\n`);
+        console.log(`\x1b[32m[OK] Active Honeytokens Deployed (${res.totalCanaries} Decoys Armed)\x1b[0m\n`);
         res.canaries.forEach(c => {
             console.log(`  • \x1b[33m[${c.id}]\x1b[0m: ${c.trapTypeName}`);
             console.log(`    Description: ${c.description}`);
@@ -308,7 +308,7 @@ async function handleTripCanary(canaryId, adversaryIp) {
     try {
         const res = await apiRequest('/api/deception/trip', 'POST', { canaryId, adversaryIp });
         if (res.success) {
-            console.log(`\x1b[32m[✓] ZK DECEPTION ATTESTATION PROVEN & MINED!\x1b[0m`);
+            console.log(`\x1b[32m[OK] ZK DECEPTION ATTESTATION PROVEN & MINED!\x1b[0m`);
             console.log(`    ├── Alert ID:             ${res.alert.triggerId}`);
             console.log(`    ├── Canary:               ${res.alert.canaryId} (${res.alert.trapTypeName})`);
             console.log(`    ├── Prover Latency:       ${res.alert.proofTimeMs}ms`);
@@ -329,7 +329,7 @@ async function handleReputation() {
     console.log(`\x1b[36m[+] Querying Consortium Sybil-Resistant Reputation Leaderboard...\x1b[0m`);
     try {
         const res = await apiRequest('/api/reputation/leaderboard');
-        console.log(`\x1b[32m[✓] Consortium Member Honor Roll (${res.membersCount} Certified Orgs)\x1b[0m\n`);
+        console.log(`\x1b[32m[OK] Consortium Member Honor Roll (${res.membersCount} Certified Orgs)\x1b[0m\n`);
         console.log(`  RANK  ORGANIZATION                          REPUTATION   STAKE (ETH)   VERIFIED   STATUS`);
         console.log(`  ----  ------------------------------------  ----------   -----------   --------   ------`);
         res.leaderboard.forEach((m, idx) => {
@@ -367,7 +367,7 @@ async function handleSnifferTest() {
             console.log(`    ├── Ledger Entry:        ${res.ledgerEntryId}`);
             console.log(`    └── SOAR Incident:       ${res.soarExecutionId} (Autonomous containment triggered)\n`);
         } else {
-            console.log(`[✓] Flow analyzed: Benign traffic.\n`);
+            console.log(`[OK] Flow analyzed: Benign traffic.\n`);
         }
     } catch (e) {
         console.error(`\x1b[31m[!] Sniffer test failed: ${e.message}\x1b[0m`);
@@ -394,7 +394,7 @@ async function handleBinaryInspect(filePath) {
         });
         if (!res.success) throw new Error(res.error || 'Analysis failed');
         const a = res.analysis;
-        console.log(`\x1b[32m[✓] Binary Telemetry Extracted Successfully\x1b[0m`);
+        console.log(`\x1b[32m[OK] Binary Telemetry Extracted Successfully\x1b[0m`);
         console.log(`    ├── File Format:         ${a.format || a.fileType}`);
         console.log(`    ├── SHA-256:             ${a.sha256}`);
         console.log(`    ├── Byte Entropy:        ${a.entropy} / 8.0 bits/byte`);
@@ -412,7 +412,7 @@ async function handleSecurityAudit() {
     try {
         const posture = await apiRequest('/api/security/posture');
         const audit = await apiRequest('/api/security/audit');
-        console.log(`\x1b[32m[✓] Posture Status:      ${posture.posture}\x1b[0m`);
+        console.log(`\x1b[32m[OK] Posture Status:      ${posture.posture}\x1b[0m`);
         console.log(`    ├── Organization:        ${posture.nodeIdentity.name} (ID: ${posture.nodeIdentity.orgId})`);
         console.log(`    ├── PQC Signatures:      ${posture.activeProtections.postQuantumSignatures}`);
         console.log(`    ├── Hardware Enclave:    ${posture.activeProtections.hardwareEnclaveSealing}`);
@@ -431,7 +431,7 @@ async function handleRegisterIOC(rawIndicator) {
     try {
         const res = await apiRequest('/api/ioc/register', 'POST', { rawIndicator });
         if (res.success) {
-            console.log(`\x1b[32m[✓] IOC Committed to Cluster Tree!\x1b[0m`);
+            console.log(`\x1b[32m[OK] IOC Committed to Cluster Tree!\x1b[0m`);
             console.log(`    ├── Field Element:       ${res.fieldElement.substring(0, 28)}...`);
             console.log(`    ├── New Cluster Root:    ${res.newRoot.substring(0, 28)}...`);
             console.log(`    └── Total IOCs Indexed:  ${res.totalClusterSize}\n`);
@@ -446,7 +446,7 @@ async function handleHSMStatus() {
     try {
         const res = await apiRequest('/api/hsm/status');
         const s = res.status;
-        console.log(`\x1b[32m[✓] Enclave Status:       ${s.tamperResistantStatus}\x1b[0m`);
+        console.log(`\x1b[32m[OK] Enclave Status:       ${s.tamperResistantStatus}\x1b[0m`);
         console.log(`    ├── Enclave ID:          ${s.enclaveId}`);
         console.log(`    ├── Hardware Fingerprint:${s.hardwareFingerprint.substring(0, 24)}...`);
         console.log(`    ├── Certified Standards: ${s.certifiedStandards.join(', ')}`);
@@ -467,7 +467,7 @@ async function handleStorageList() {
     console.log(`\x1b[36m[+] Querying Decentralized Encrypted Storage Vault (IPFS/Arweave)...\x1b[0m`);
     try {
         const res = await apiRequest('/api/storage/list');
-        console.log(`\x1b[32m[✓] Total Pinned Bundles: ${res.totalPinned}\x1b[0m\n`);
+        console.log(`\x1b[32m[OK] Total Pinned Bundles: ${res.totalPinned}\x1b[0m\n`);
         if (res.records && res.records.length > 0) {
             console.log(`  CID                                            TITLE                      ORIGINAL     ENCRYPTED`);
             console.log(`  --------------------------------------------   -------------------------  ---------    ---------`);
@@ -523,7 +523,7 @@ async function handleBountyProve(targetSoftware = 'Linux Kernel 6.8 eBPF UAF') {
             severity: 5
         });
         if (res.success) {
-            console.log(`\x1b[32m[✓ ZK PROOF-OF-EXPLOIT VALIDATED!]\x1b[0m`);
+            console.log(`\x1b[32m[OK ZK PROOF-OF-EXPLOIT VALIDATED!]\x1b[0m`);
             console.log(`    ├── Prover Execution:    ${res.proofTimeMs}ms`);
             console.log(`    ├── Verifier Audit:      ${res.verifyTimeMs}ms`);
             console.log(`    ├── Exploit Commitment:  ${res.exploitCommitment.substring(0, 24)}...`);
@@ -559,7 +559,7 @@ async function handlePQCKeyring() {
     console.log(`\x1b[36m[+] Interrogating NIST FIPS 204 Post-Quantum Cryptography Keyring...\x1b[0m\n`);
     try {
         const res = await apiRequest('/api/pqc/keyring');
-        console.log(`\x1b[32m[✓] NIST Category 5 (256-bit Post-Quantum Hardness / Q-Day Shield)\x1b[0m`);
+        console.log(`\x1b[32m[OK] NIST Category 5 (256-bit Post-Quantum Hardness / Q-Day Shield)\x1b[0m`);
         console.log(`    ├── Algorithm:           ${res.algorithm}`);
         console.log(`    └── Total Identities:   ${res.totalIdentities}\n`);
         console.log(`  ORG ID        ORGANIZATION ALIAS               LATTICE FINGERPRINT                   STATUS`);
@@ -580,7 +580,7 @@ async function handlePQCSign(threatId) {
         if (res.success) {
             const a = res.attestation;
             const v = res.verification;
-            console.log(`\x1b[32m[✓] POST-QUANTUM ATTESTATION COMMITTED!\x1b[0m`);
+            console.log(`\x1b[32m[OK] POST-QUANTUM ATTESTATION COMMITTED!\x1b[0m`);
             console.log(`    ├── Attestation ID:      ${a.attestationId}`);
             console.log(`    ├── Signer Identity:     ${a.orgAlias} (${a.orgId})`);
             console.log(`    ├── Dual Security Layer: ${a.dualLayer}`);
@@ -598,7 +598,7 @@ async function handleThreatGraph() {
     try {
         const res = await apiRequest('/api/graph/topology');
         const c = res.centrality;
-        console.log(`\x1b[32m[✓] Bipartite Graph Topology Extracted (${res.totalNodes} Nodes, ${res.totalEdges} Edges)\x1b[0m`);
+        console.log(`\x1b[32m[OK] Bipartite Graph Topology Extracted (${res.totalNodes} Nodes, ${res.totalEdges} Edges)\x1b[0m`);
         console.log(`    ├── Linchpin Pivot Node: [${c.linchpinNode.id}] \x1b[33m${c.linchpinNode.label}\x1b[0m (Score: ${c.linchpinNode.score})`);
         console.log(`    └── Top Centrality Linchpins:`);
         c.topCentralNodes.forEach((n, idx) => {
@@ -616,7 +616,7 @@ async function handleAttackPath(startId = 'TECH-T1078', targetId = 'TECH-T1486')
     try {
         const res = await apiRequest('/api/graph/attack-path', 'POST', { startId, targetId });
         if (res.pathFound) {
-            console.log(`\x1b[32m[✓] Attack Path Discovered (${res.path.length} Hops)!\x1b[0m`);
+            console.log(`\x1b[32m[OK] Attack Path Discovered (${res.path.length} Hops)!\x1b[0m`);
             res.path.forEach((p, idx) => {
                 console.log(`    Hop #${idx + 1}: [${p.type || 'NODE'}] ${p.label || p.id}`);
             });

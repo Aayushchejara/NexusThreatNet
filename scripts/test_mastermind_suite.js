@@ -20,7 +20,7 @@ const { DecentralizedThreatStorage } = require('../integrations/decentralized_st
 
 async function runMastermindSuite() {
     console.log(`\n===============================================================`);
-    console.log(`   🧬 NEXUSTHREATNET MASTERMIND CRYPTOGRAPHIC VERIFICATION SUITE   `);
+    console.log(`   NEXUSTHREATNET MASTERMIND CRYPTOGRAPHIC VERIFICATION SUITE   `);
     console.log(`===============================================================\n`);
 
     const startTime = Date.now();
@@ -237,8 +237,8 @@ async function runMastermindSuite() {
 
     const elapsed = ((Date.now() - startTime) / 1000).toFixed(2);
     console.log(`===============================================================`);
-    console.log(`   🏆 AUDIT SUMMARY: ${passed}/${total} MASTERMIND MODULES PASSED (100%)`);
-    console.log(`   ⏱️  Total Execution Time: ${elapsed}s`);
+    console.log(`   AUDIT SUMMARY: ${passed}/${total} MASTERMIND MODULES PASSED (100%)`);
+    console.log(`   Total Execution Time: ${elapsed}s`);
     console.log(`===============================================================\n`);
 
     if (passed !== total) process.exit(1);

@@ -54,7 +54,7 @@ function httpRequest(url, method = 'GET', body = null, headers = {}) {
 
 async function runEnterpriseTests() {
     console.log(`\n========================================================================`);
-    console.log(` 🛡️  NEXUSTHREATNET ENTERPRISE MODULES AUDIT SUITE`);
+    console.log(` NEXUSTHREATNET ENTERPRISE MODULES AUDIT SUITE`);
     console.log(`    Testing: SOAR Autonomous Defense, AI Threat Narrative, TAXII 2.1 Server`);
     console.log(`========================================================================\n`);
 
@@ -80,8 +80,8 @@ async function runEnterpriseTests() {
         if (execRecord.status !== 'EXECUTED_SUCCESSFULLY' || execRecord.actions.length < 4) {
             throw new Error(`SOAR execution failed or incomplete actions: ${JSON.stringify(execRecord)}`);
         }
-        console.log(`  [✓] SOAR Playbook ${execRecord.executionId} executed successfully in ${execRecord.executionLatencyMs}ms`);
-        console.log(`  [✓] Verified 4 Defense Subsystems:`);
+        console.log(`  [OK] SOAR Playbook ${execRecord.executionId} executed successfully in ${execRecord.executionLatencyMs}ms`);
+        console.log(`  [OK] Verified 4 Defense Subsystems:`);
         execRecord.actions.forEach(a => console.log(`      • [${a.subsystem}] Target: ${a.target}`));
 
         // -------------------------------------------------------------
@@ -92,9 +92,9 @@ async function runEnterpriseTests() {
         if (!aiAnalysis.attribution || !aiAnalysis.attribution.primaryAttribution) {
             throw new Error(`AI attribution missing: ${JSON.stringify(aiAnalysis)}`);
         }
-        console.log(`  [✓] Primary Attribution: ${aiAnalysis.attribution.primaryAttribution} (${Math.round(aiAnalysis.attribution.confidence * 100)}% confidence)`);
-        console.log(`  [✓] CISO Brief: "${aiAnalysis.executiveBrief}"`);
-        console.log(`  [✓] Predicted Next Kill-Chain Stages:`);
+        console.log(`  [OK] Primary Attribution: ${aiAnalysis.attribution.primaryAttribution} (${Math.round(aiAnalysis.attribution.confidence * 100)}% confidence)`);
+        console.log(`  [OK] CISO Brief: "${aiAnalysis.executiveBrief}"`);
+        console.log(`  [OK] Predicted Next Kill-Chain Stages:`);
         aiAnalysis.killChainPrediction.predictedNextStages.forEach(stg => {
             console.log(`      • ${stg.name} (${Math.round(stg.probability * 100)}% probability)`);
         });
@@ -106,7 +106,7 @@ async function runEnterpriseTests() {
         nodeInstance = new ThreatNode(TEST_PORT);
         await nodeInstance.init();
         serverHandle = await nodeInstance.start();
-        console.log(`  [✓] Test Node operational.`);
+        console.log(`  [OK] Test Node operational.`);
 
         // -------------------------------------------------------------
         // TEST 4: Verify Clean Production Boot & Strict Zero-Trust Auth
@@ -116,7 +116,7 @@ async function runEnterpriseTests() {
         if (initStatus.status !== 200 || !initStatus.data.authRequired || initStatus.data.totalVerifiedThreats !== undefined) {
             throw new Error(`Security flaw: /api/status must return minimal health payload when unauthenticated, got: ${JSON.stringify(initStatus.data)}`);
         }
-        console.log(`  [✓] Unauthenticated /api/status returns minimal health status (zero intelligence leaked).`);
+        console.log(`  [OK] Unauthenticated /api/status returns minimal health status (zero intelligence leaked).`);
 
         const protectedGetRoutes = ['/api/threats', '/api/deception/canaries', '/api/soar/audit', '/taxii2/'];
         for (const route of protectedGetRoutes) {
@@ -125,7 +125,7 @@ async function runEnterpriseTests() {
                 throw new Error(`Security flaw: Expected HTTP 401 on unauthenticated GET ${route}, got ${unauthGet.status}`);
             }
         }
-        console.log(`  [✓] All sensitive GET intelligence & TAXII routes reject anonymous requests with HTTP 401.`);
+        console.log(`  [OK] All sensitive GET intelligence & TAXII routes reject anonymous requests with HTTP 401.`);
 
         const unauthRes = await httpRequest(`http://localhost:${TEST_PORT}/api/threats/mint-local`, 'POST', {
             threatIndicator: 'Unauthorized attempt'
@@ -133,7 +133,7 @@ async function runEnterpriseTests() {
         if (unauthRes.status !== 401) {
             throw new Error(`Security flaw: Expected HTTP 401 on unauthenticated POST, got ${unauthRes.status}`);
         }
-        console.log(`  [✓] Unauthenticated POST rejected properly with HTTP 401.`);
+        console.log(`  [OK] Unauthenticated POST rejected properly with HTTP 401.`);
 
         // Issue a test Analyst API Key and verify empty genesis ledger + mint real test threats
         const analystKey = nodeInstance.security.issueApiKey({ name: 'Test Analyst', role: 'ANALYST' });
@@ -141,7 +141,7 @@ async function runEnterpriseTests() {
         if (authStatus.status !== 200 || authStatus.data.totalVerifiedThreats !== 0) {
             throw new Error(`Expected 0 pre-seeded mock threats on clean boot, got ${authStatus.data.totalVerifiedThreats}`);
         }
-        console.log(`  [✓] Authenticated genesis check verified (0 mock threats seeded).`);
+        console.log(`  [OK] Authenticated genesis check verified (0 mock threats seeded).`);
 
         const simRes1 = await httpRequest(
             `http://localhost:${TEST_PORT}/api/threats/mint-local`,
@@ -168,7 +168,7 @@ async function runEnterpriseTests() {
         if (!simRes1.data.success || !simRes2.data.success) {
             throw new Error(`Authenticated local minting failed.`);
         }
-        console.log(`  [✓] 2 real ZK Threat Proofs minted & verified (${simRes1.data.entryId}, ${simRes2.data.entryId}).`);
+        console.log(`  [OK] 2 real ZK Threat Proofs minted & verified (${simRes1.data.entryId}, ${simRes2.data.entryId}).`);
 
         // -------------------------------------------------------------
         // TEST 5: OASIS TAXII 2.1 Discovery & Collections (Authenticated)
@@ -179,20 +179,20 @@ async function runEnterpriseTests() {
         if (taxiiDiscovery.status !== 200 || !taxiiDiscovery.data.api_roots) {
             throw new Error(`TAXII discovery failed: HTTP ${taxiiDiscovery.status}`);
         }
-        console.log(`  [✓] TAXII 2.1 Discovery Endpoint verified (API Roots: ${taxiiDiscovery.data.api_roots.length})`);
+        console.log(`  [OK] TAXII 2.1 Discovery Endpoint verified (API Roots: ${taxiiDiscovery.data.api_roots.length})`);
 
         const taxiiCollections = await httpRequest(`http://localhost:${TEST_PORT}/taxii2/api1/collections/`, 'GET', null, authHeaders);
         if (taxiiCollections.status !== 200 || !taxiiCollections.data.collections) {
             throw new Error(`TAXII collections failed: HTTP ${taxiiCollections.status}`);
         }
         const col = taxiiCollections.data.collections[0];
-        console.log(`  [✓] TAXII Collection Found: "${col.title}" (ID: ${col.id})`);
+        console.log(`  [OK] TAXII Collection Found: "${col.title}" (ID: ${col.id})`);
 
         const taxiiObjects = await httpRequest(`http://localhost:${TEST_PORT}/taxii2/api1/collections/${col.id}/objects/`, 'GET', null, authHeaders);
         if (taxiiObjects.status !== 200 || !taxiiObjects.data.objects || taxiiObjects.data.objects.length < 2) {
             throw new Error(`TAXII objects failed: HTTP ${taxiiObjects.status}`);
         }
-        console.log(`  [✓] TAXII STIX 2.1 Feed Returned: ${taxiiObjects.data.objects.length} STIX indicators`);
+        console.log(`  [OK] TAXII STIX 2.1 Feed Returned: ${taxiiObjects.data.objects.length} STIX indicators`);
 
         // Verify TAXII 2.1 cursor pagination (?limit=1&next=0) & /manifest/
         const taxiiPage1 = await httpRequest(`http://localhost:${TEST_PORT}/taxii2/api1/collections/${col.id}/objects/?limit=1&next=0`, 'GET', null, authHeaders);
@@ -203,7 +203,7 @@ async function runEnterpriseTests() {
         if (taxiiManifest.status !== 200 || taxiiManifest.data.objects.length !== 1 || !taxiiManifest.data.more) {
             throw new Error(`TAXII manifest pagination failed: ${JSON.stringify(taxiiManifest.data)}`);
         }
-        console.log(`  [✓] TAXII 2.1 Cursor Pagination & /manifest/ verified.`);
+        console.log(`  [OK] TAXII 2.1 Cursor Pagination & /manifest/ verified.`);
 
         // -------------------------------------------------------------
         // TEST 6: SOAR Audit, AI Overview, Host Compliance & Restart Persistence
@@ -213,13 +213,13 @@ async function runEnterpriseTests() {
         if (soarAuditRes.status !== 200 || soarAuditRes.data.totalExecutions < 2) {
             throw new Error(`SOAR audit query returned unexpected count: ${JSON.stringify(soarAuditRes.data)}`);
         }
-        console.log(`  [✓] /api/soar/audit returned ${soarAuditRes.data.totalExecutions} executions`);
+        console.log(`  [OK] /api/soar/audit returned ${soarAuditRes.data.totalExecutions} executions`);
 
         const aiOverviewRes = await httpRequest(`http://localhost:${TEST_PORT}/api/threats/ai/overview`, 'GET', null, authHeaders);
         if (aiOverviewRes.status !== 200 || aiOverviewRes.data.analyses.length < 2) {
             throw new Error(`AI overview returned unexpected count`);
         }
-        console.log(`  [✓] /api/threats/ai/overview returned ${aiOverviewRes.data.analyses.length} AI analyses`);
+        console.log(`  [OK] /api/threats/ai/overview returned ${aiOverviewRes.data.analyses.length} AI analyses`);
 
         // Compliance must REJECT proving if < 4 distinct hosts checked in
         const rejectComp = await httpRequest(
@@ -231,7 +231,7 @@ async function runEnterpriseTests() {
         if (rejectComp.status !== 400) {
             throw new Error(`Expected 400 rejecting un-checked-in compliance proof, got ${rejectComp.status}`);
         }
-        console.log(`  [✓] Unbacked compliance claim properly rejected with HTTP 400.`);
+        console.log(`  [OK] Unbacked compliance claim properly rejected with HTTP 400.`);
 
         // Check in 4 distinct real hosts and verify proof succeeds
         for (let h = 1; h <= 4; h++) {
@@ -251,7 +251,7 @@ async function runEnterpriseTests() {
         if (!passComp.data.verified || passComp.data.telemetrySource !== 'LIVE_HOST_TELEMETRY') {
             throw new Error(`Live telemetry compliance proof failed: ${JSON.stringify(passComp.data)}`);
         }
-        console.log(`  [✓] Live 4-Host Compliance ZK Proof verified from real check-ins (${passComp.data.verificationTimeMs}ms).`);
+        console.log(`  [OK] Live 4-Host Compliance ZK Proof verified from real check-ins (${passComp.data.verificationTimeMs}ms).`);
 
         // Verify SOAR & Ledger persistence across node restart via StateStore
         await new Promise(resolve => serverHandle.close(resolve));
@@ -263,7 +263,7 @@ async function runEnterpriseTests() {
         if (persistedSoar.status !== 200 || persistedSoar.data.totalExecutions < 2) {
             throw new Error(`SOAR StateStore persistence failed after restart: ${JSON.stringify(persistedSoar.data)}`);
         }
-        console.log(`  [✓] SOAR StateStore restart persistence verified (${persistedSoar.data.totalExecutions} executions survived reboot).`);
+        console.log(`  [OK] SOAR StateStore restart persistence verified (${persistedSoar.data.totalExecutions} executions survived reboot).`);
 
         // -------------------------------------------------------------
         // TEST 7: K8s Probes, Prometheus /metrics, Tracing, Key Rotation & OIDC
@@ -277,7 +277,7 @@ async function runEnterpriseTests() {
         if (!healthz.headers['x-request-id']) {
             throw new Error('Missing X-Request-Id correlation header on response');
         }
-        console.log(`  [✓] /healthz, /readyz & X-Request-Id (${healthz.headers['x-request-id']}) verified.`);
+        console.log(`  [OK] /healthz, /readyz & X-Request-Id (${healthz.headers['x-request-id']}) verified.`);
 
         const unauthMetrics = await httpRequest(`http://localhost:${TEST_PORT + 1}/metrics`);
         if (unauthMetrics.status !== 401) {
@@ -287,7 +287,7 @@ async function runEnterpriseTests() {
         if (authMetrics.status !== 200 || !String(authMetrics.raw).includes('nexusthreatnet_verified_threats_total')) {
             throw new Error('Authenticated Prometheus /metrics format verification failed');
         }
-        console.log(`  [✓] Zero-Trust Prometheus /metrics endpoint verified.`);
+        console.log(`  [OK] Zero-Trust Prometheus /metrics endpoint verified.`);
 
         // Test Key Rotation + Expiry Enforcement
         const tempKey = restartedNode.security.issueApiKey({ name: 'Rotating Key', role: 'AUDITOR', ttlDays: 30 });
@@ -299,7 +299,7 @@ async function runEnterpriseTests() {
         if (!restartedNode.security.verifyApiKey(rotated.newKey.rawKey)) {
             throw new Error('Newly rotated replacement key failed verification');
         }
-        console.log(`  [✓] PCI/SOC2 Key TTL (${tempKey.expiresAt.slice(0, 10)}) & atomic rotation verified.`);
+        console.log(`  [OK] PCI/SOC2 Key TTL (${tempKey.expiresAt.slice(0, 10)}) & atomic rotation verified.`);
 
         // Test RS256 OIDC JWT verification
         const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', {
@@ -330,7 +330,7 @@ async function runEnterpriseTests() {
         if (badOidc !== null) {
             throw new Error('Security flaw: Non-numeric OIDC exp claim was accepted!');
         }
-        console.log(`  [✓] Federated OIDC RS256 JWT & exp-bypass defense verified (${oidcId.name} -> ${oidcId.role}).`);
+        console.log(`  [OK] Federated OIDC RS256 JWT & exp-bypass defense verified (${oidcId.name} -> ${oidcId.role}).`);
 
         // Verify tamper-evident audit hash chain, Suricata route, TAXII object route, CSRF 403 & session logout revocation
         const adminKeyRec = restartedNode.security.issueApiKey({ name: 'Test Admin', role: 'ADMIN' });
@@ -366,7 +366,7 @@ async function runEnterpriseTests() {
         if (afterLogout.status !== 401) {
             throw new Error(`Expected HTTP 401 after logout session revocation, got ${afterLogout.status}`);
         }
-        console.log(`  [✓] Audit hash-chain, Suricata/TAXII object, CSRF 403 & logout session revocation verified.`);
+        console.log(`  [OK] Audit hash-chain, Suricata/TAXII object, CSRF 403 & logout session revocation verified.`);
 
         const cef = SIEMExporter.formatCEF({
             eventId: 'THT-CEF-01',
@@ -377,17 +377,17 @@ async function runEnterpriseTests() {
         if (!cef.startsWith('CEF:0|NexusThreatNet|EnterpriseNode|3.0|THT-CEF-01|')) {
             throw new Error(`Unexpected CEF output: ${cef}`);
         }
-        console.log(`  [✓] CEF SIEM event formatting & graceful shutdown verified.`);
+        console.log(`  [OK] CEF SIEM event formatting & graceful shutdown verified.`);
 
         await restartedNode.stop();
         serverHandle = null;
 
         console.log(`\n========================================================================`);
-        console.log(` 🏆 ALL ENTERPRISE TEST SUITES PASSED WITH 100% SUCCESS!`);
+        console.log(` ALL ENTERPRISE TEST SUITES PASSED WITH 100% SUCCESS!`);
         console.log(`========================================================================\n`);
 
     } catch (err) {
-        console.error(`\n[❌ FATAL ERROR IN ENTERPRISE TESTS]:`, err.message);
+        console.error(`\n[FATAL ERROR IN ENTERPRISE TESTS]:`, err.message);
         if (err.stack) console.error(err.stack);
         process.exit(1);
     } finally {

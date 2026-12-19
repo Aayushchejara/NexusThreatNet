@@ -285,7 +285,7 @@ class ThreatNode {
                 this._recordTrustedRoot(r);
             }
         }
-        console.log(`[✓] Consortium Merkle Tree verified with ${this.consortiumMembers.length} enrolled institution(s) (local leaf=${this.localMemberIndex}).`);
+        console.log(`[OK] Consortium Merkle Tree verified with ${this.consortiumMembers.length} enrolled institution(s) (local leaf=${this.localMemberIndex}).`);
         console.log(`    Consortium Root: ${this.consortiumTree.getRoot()}`);
 
         // 2. Initialize Active Deception Agent with local org creds + persisted traps (preserve stable salts!)
@@ -302,21 +302,21 @@ class ThreatNode {
         if (Array.isArray(this.stateStore.state.canaryTriggers)) {
             this.deceptionAgent.triggerHistory = this.stateStore.state.canaryTriggers;
         }
-        console.log(`[✓] Active Deception armed with ${this.deceptionAgent.getDeployedCanaries().length} production decoy canaries.`);
+        console.log(`[OK] Active Deception armed with ${this.deceptionAgent.getDeployedCanaries().length} production decoy canaries.`);
 
         // 3. Initialize Live Network Traffic Sniffer & C2 Telemetry Sensor
         this.networkSniffer = new NetworkTrafficSniffer(this.engine, this.consortiumTree, this.localMemberIndex, { sk: localSk, id: localId });
         if (Array.isArray(this.stateStore.state.networkIntrusions)) {
             this.networkSniffer.detectedIntrusions = this.stateStore.state.networkIntrusions;
         }
-        console.log(`[✓] Network Traffic Sniffer & C2 Telemetry Sensor active.`);
+        console.log(`[OK] Network Traffic Sniffer & C2 Telemetry Sensor active.`);
 
         // 4. Initialize Whitehat Security Researcher Merkle Tree from vault CSPRNG key
         this.whitehatTree = await PoseidonMerkleTree.create(10);
         const wh = this.security.vault.whitehatResearcher;
         const whitehatCommitment = this.engine.generateOrgCommitment(BigInt(wh.secretKey), BigInt(wh.researcherId));
         this.whitehatTree.insert(whitehatCommitment);
-        console.log(`[✓] Whitehat Bug Bounty Merkle Tree initialized from vault.`);
+        console.log(`[OK] Whitehat Bug Bounty Merkle Tree initialized from vault.`);
 
         // 5. Initialize Threat Cluster Tree strictly from persistent registered IOCs (no synthetic mock hashes)
         this.threatClusterTree = await PoseidonMerkleTree.create(10);
@@ -324,7 +324,7 @@ class ThreatNode {
         if (persistedIOCs.length > 0) {
             this.threatClusterTree.insertBatch(persistedIOCs);
         }
-        console.log(`[✓] Threat Cluster Merkle Tree loaded with ${persistedIOCs.length} verified persistent indicator(s).`);
+        console.log(`[OK] Threat Cluster Merkle Tree loaded with ${persistedIOCs.length} verified persistent indicator(s).`);
 
         // 6. Hydrate graph from persistent verified ledger threats & deception triggers
         const existingThreats = this.ledger.getAllThreats();
@@ -340,7 +340,7 @@ class ThreatNode {
                 triggeredAt: trig.timestamp
             });
         }
-        console.log(`[✓] Persistent ledger active: ${existingThreats.length} real verified threat(s) on disk.`);
+        console.log(`[OK] Persistent ledger active: ${existingThreats.length} real verified threat(s) on disk.`);
 
         // 6b. Optionally wire P2P Mesh Network if P2P_PORT is configured
         if (this.p2pPort) {
@@ -396,7 +396,7 @@ class ThreatNode {
         const requireRead = this.security.requireAuth([ROLES.ADMIN, ROLES.ANALYST, ROLES.AUDITOR, ROLES.SENSOR]);
         this.taxii = new TAXIIServer(this.ledger);
         this.taxii.mount(this.app, requireRead);
-        console.log('[✓] OASIS TAXII 2.1 Server mounted (Zero-Trust Authenticated) at /taxii2/');
+        console.log('[OK] OASIS TAXII 2.1 Server mounted (Zero-Trust Authenticated) at /taxii2/');
 
         this._setupRoutes(requireRead);
         this.isReady = true;
@@ -1876,11 +1876,11 @@ class ThreatNode {
         return new Promise((resolve) => {
             this.server = this.app.listen(this.port, () => {
                 console.log(`\n===============================================================`);
-                console.log(`   🌐 NexusThreatNet Enterprise Live: http://localhost:${this.port}`);
-                console.log(`   📊 SOC Command Center UI:      http://localhost:${this.port}/`);
-                console.log(`   🔒 Enterprise IAM & Audit:     http://localhost:${this.port}/#tab-security`);
+                console.log(`   NexusThreatNet Enterprise Live: http://localhost:${this.port}`);
+                console.log(`   SOC Command Center UI:      http://localhost:${this.port}/`);
+                console.log(`   Enterprise IAM & Audit:     http://localhost:${this.port}/#tab-security`);
                 if (this.p2pMesh) {
-                    console.log(`   🕸️  Signed P2P Mesh Port:      ws://localhost:${this.p2pPort}`);
+                    console.log(`   Signed P2P Mesh Port:      ws://localhost:${this.p2pPort}`);
                 }
                 console.log(`===============================================================\n`);
                 resolve(this.server);

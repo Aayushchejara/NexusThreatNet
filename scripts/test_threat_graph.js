@@ -8,7 +8,7 @@ const { MitreNavigatorEngine } = require('../integrations/mitre_navigator');
 
 async function runGraphAudit() {
     console.log('===============================================================');
-    console.log('  🛡️  Test Suite 11: Autonomous Threat Hunting Graph & MITRE');
+    console.log('  Test Suite 11: Autonomous Threat Hunting Graph & MITRE');
     console.log('  Bipartite Knowledge Graph & MITRE ATT&CK v15 Matrix Audit');
     console.log('===============================================================\n');
 
@@ -36,7 +36,7 @@ async function runGraphAudit() {
 
     graph.ingestNexusThreat(mockThreat1);
     graph.ingestNexusThreat(mockThreat2);
-    console.log(`[✓] Threat nodes ingested. Current graph size: ${graph.nodes.size} nodes, ${graph.edges.length} edges.\n`);
+    console.log(`[OK] Threat nodes ingested. Current graph size: ${graph.nodes.size} nodes, ${graph.edges.length} edges.\n`);
 
     // 2. Ingest Honeytoken Trap Intrusion
     console.log('[+] Ingesting Active Honeytoken Canary Intrusion...');
@@ -46,7 +46,7 @@ async function runGraphAudit() {
         attackerIp: '185.220.101.5',
         tokenType: 'AWS_IAM'
     });
-    console.log(`[✓] Honeytoken decoy trap & hostile IP linked to Graph.\n`);
+    console.log(`[OK] Honeytoken decoy trap & hostile IP linked to Graph.\n`);
 
     // 3. Compute Centrality & Linchpin Node
     console.log('[+] Computing Eigenvector / Degree Centrality Rankings...');
@@ -58,7 +58,7 @@ async function runGraphAudit() {
     centrality.topCentralNodes.slice(0, 3).forEach((n, idx) => {
         console.log(`        ${idx + 1}. [${n.type}] ${n.label} | Degree: ${n.degree}`);
     });
-    console.log('[✓] Centrality analysis completed successfully.\n');
+    console.log('[OK] Centrality analysis completed successfully.\n');
 
     // 4. Test Multi-Hop Attack Path
     console.log('[+] Testing Multi-Hop Lateral Movement Path Search...');
@@ -68,7 +68,7 @@ async function runGraphAudit() {
     if (!path || path.length === 0) {
         throw new Error('Failed to discover attack path between credential dumping and ransomware!');
     }
-    console.log(`[✓] Multi-Hop Attack Path Discovered (${path.length} hops):`);
+    console.log(`[OK] Multi-Hop Attack Path Discovered (${path.length} hops):`);
     path.forEach((p, i) => console.log(`    Hop ${i + 1}: ${p.label}`));
     console.log();
 
@@ -78,10 +78,10 @@ async function runGraphAudit() {
     console.log(`    ├── Enterprise Tactics Mapped : ${matrix.length} / 14`);
     const criticalTactics = matrix.filter(t => t.heatLevel === 'CRITICAL');
     console.log(`    ├── Critical Heat Tactics     : ${criticalTactics.length} (${criticalTactics.map(t => t.name).join(', ')})`);
-    console.log(`[✓] MITRE ATT&CK v15 Matrix Heatmap validated.\n`);
+    console.log(`[OK] MITRE ATT&CK v15 Matrix Heatmap validated.\n`);
 
     console.log('===============================================================');
-    console.log('  🎉 SUITE 11 PASSED: THREAT HUNTING GRAPH 100% OPERATIONAL');
+    console.log('  SUITE 11 PASSED: THREAT HUNTING GRAPH 100% OPERATIONAL');
     console.log('===============================================================\n');
 }
 

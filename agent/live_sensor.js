@@ -144,7 +144,7 @@ class LiveSOCSensor {
         severity = 5,
         attackName = 'Zero-Day JNDI RCE Exploit'
     }) {
-        console.log(`\n\x1b[31m[🚨 INTRUSION DETECTED]\x1b[0m Sensor [${this.sensorId}] captured anomalous telemetry:`);
+        console.log(`\n\x1b[31m[[ALERT] INTRUSION DETECTED]\x1b[0m Sensor [${this.sensorId}] captured anomalous telemetry:`);
         console.log(`    Log: "${rawLogLine}"`);
 
         // 1. Convert to STIX 2.1 Threat Indicator

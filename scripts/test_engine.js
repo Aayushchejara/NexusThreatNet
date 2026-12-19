@@ -8,11 +8,11 @@ const { PoseidonMerkleTree } = require('../core/merkle_tree');
 
 async function runTestSuite() {
     console.log('===============================================================');
-    console.log('       🛡️  NexusThreatNet: End-to-End Cryptographic Test Suite     ');
+    console.log('       NexusThreatNet: End-to-End Cryptographic Test Suite     ');
     console.log('===============================================================\n');
 
     const engine = await NexusThreatEngine.init();
-    console.log('[✓] Poseidon cryptographic engine initialized on BN128 curve.');
+    console.log('[OK] Poseidon cryptographic engine initialized on BN128 curve.');
 
     // -------------------------------------------------------------
     // TEST 1: CONSORTIUM SETUP & ANONYMOUS THREAT REPORTING
@@ -39,7 +39,7 @@ async function runTestSuite() {
     }
 
     const consortiumRoot = consortiumTree.getRoot();
-    console.log(`[✓] Consortium Merkle Root computed: ${consortiumRoot}`);
+    console.log(`[OK] Consortium Merkle Root computed: ${consortiumRoot}`);
 
     // Enterprise 3 (Google Cloud SOC) anonymously reports an APT zero-day
     const reportingOrg = enterprises[2];
@@ -68,7 +68,7 @@ async function runTestSuite() {
         epoch
     });
 
-    console.log(`[✓] ZK-Proof generated successfully in ${reportProof.metadata.proofTimeMs}ms!`);
+    console.log(`[OK] ZK-Proof generated successfully in ${reportProof.metadata.proofTimeMs}ms!`);
     console.log(`    ├── Nullifier: ${reportProof.metadata.nullifier}`);
     console.log(`    └── Threat Commitment: ${reportProof.metadata.threatCommitment}`);
 
@@ -76,7 +76,7 @@ async function runTestSuite() {
     console.log('\n[+] Verifying proof on Consortium Verifier Node (ZERO private data revealed)...');
     const verifyResult = await engine.verifyAnonymousThreatProof(reportProof.proof, reportProof.publicSignals);
     
-    console.log(`[✓] Verification Result: ${verifyResult.isValid ? '✅ VALID (MATCHED)' : '❌ INVALID'}`);
+    console.log(`[OK] Verification Result: ${verifyResult.isValid ? 'VALID (MATCHED)' : 'INVALID'}`);
     console.log(`    • Verification Time: ${verifyResult.verifyTimeMs}ms`);
 
     if (!verifyResult.isValid) {
@@ -88,7 +88,7 @@ async function runTestSuite() {
     const tamperedSignals = [...reportProof.publicSignals];
     tamperedSignals[4] = "1"; // Change severity 5 to 1
     const tamperedResult = await engine.verifyAnonymousThreatProof(reportProof.proof, tamperedSignals);
-    console.log(`    • Tampered Proof Accepted?: ${tamperedResult.isValid ? '❌ FAILED SECURITY (TAMPER NOT DETECTED)' : '✅ REJECTED (CRYPTOGRAPHIC TAMPER DETECTED!)'}`);
+    console.log(`    • Tampered Proof Accepted?: ${tamperedResult.isValid ? 'FAILED SECURITY (TAMPER NOT DETECTED)' : 'REJECTED (CRYPTOGRAPHIC TAMPER DETECTED!)'}`);
 
     if (tamperedResult.isValid) {
         throw new Error('Security failure: Tampered proof was accepted!');
@@ -130,11 +130,11 @@ async function runTestSuite() {
         querySessionId
     });
 
-    console.log(`[✓] Blind Match Proof generated in ${blindMatchProof.metadata.proofTimeMs}ms!`);
+    console.log(`[OK] Blind Match Proof generated in ${blindMatchProof.metadata.proofTimeMs}ms!`);
 
     console.log('\n[+] Consortium Verifier validating Blind Match Proof...');
     const blindVerifyResult = await engine.verifyBlindIOCProof(blindMatchProof.proof, blindMatchProof.publicSignals);
-    console.log(`[✓] Blind Match Verification: ${blindVerifyResult.isValid ? '✅ VERIFIED MATCH (ZERO DATA LEAKED)' : '❌ INVALID'}`);
+    console.log(`[OK] Blind Match Verification: ${blindVerifyResult.isValid ? 'VERIFIED MATCH (ZERO DATA LEAKED)' : 'INVALID'}`);
 
     if (!blindVerifyResult.isValid) {
         throw new Error('Test 2 failed: Valid blind match proof was rejected!');
@@ -155,7 +155,7 @@ async function runTestSuite() {
     if (!zeroLeafBlocked) {
         throw new Error('Security failure: Zero-leaf Blind IOC proof was not blocked!');
     }
-    console.log('[✓] Zero-Leaf Padding Attack: ✅ REJECTED (observedIOC = 0 blocked)');
+    console.log('[OK] Zero-Leaf Padding Attack: REJECTED (observedIOC = 0 blocked)');
 
     // Security check 2: Varying salt for identical threatSignature in same epoch yields identical nullifier
     const altSaltProof = await engine.generateAnonymousThreatProof({
@@ -171,10 +171,10 @@ async function runTestSuite() {
     if (altSaltProof.metadata.nullifier !== reportProof.metadata.nullifier) {
         throw new Error('Security failure: Varying salt produced a different nullifier!');
     }
-    console.log('[✓] Anti-Salt-Spam Nullifier Binding: ✅ VERIFIED (identical nullifier enforced)');
+    console.log('[OK] Anti-Salt-Spam Nullifier Binding: VERIFIED (identical nullifier enforced)');
 
     console.log('\n===============================================================');
-    console.log('   🎉 ALL TESTS PASSED! ZERO-KNOWLEDGE ENGINE IS 100% OPERATIONAL');
+    console.log('   ALL TESTS PASSED! ZERO-KNOWLEDGE ENGINE IS 100% OPERATIONAL');
     console.log('===============================================================\n');
 }
 

@@ -139,7 +139,7 @@ class ActiveDeceptionAgent {
         };
 
         this.triggerHistory.push(alertRecord);
-        console.log(`\x1b[32m[✓ ZK DECEPTION ATTESTATION SUCCESS]\x1b[0m Proof generated in ${alertRecord.proofTimeMs}ms, verified in ${alertRecord.verifyTimeMs}ms.`);
+        console.log(`\x1b[32m[OK ZK DECEPTION ATTESTATION SUCCESS]\x1b[0m Proof generated in ${alertRecord.proofTimeMs}ms, verified in ${alertRecord.verifyTimeMs}ms.`);
         return { alertRecord, proofResult };
     }
 

@@ -7,7 +7,7 @@ const { PostQuantumHybridEngine } = require('../core/pqc_hybrid');
 
 async function runPQCTest() {
     console.log('===============================================================');
-    console.log('  🛡️  Test Suite 10: Post-Quantum Cryptography (PQC) Lattice');
+    console.log('  Test Suite 10: Post-Quantum Cryptography (PQC) Lattice');
     console.log('  NIST FIPS 204 ML-DSA-87 & FIPS 203 Hybrid Attestation Audit');
     console.log('===============================================================\n');
 
@@ -26,7 +26,7 @@ async function runPQCTest() {
     keyring.forEach(k => {
         console.log(`    ├── [${k.orgId}] ${k.alias.padEnd(32)} | Fingerprint: ${k.publicKeyFingerprint} (${k.status})`);
     });
-    console.log(`[✓] ${keyring.length} Consortium Enterprise Quantum Identities provisioned.\n`);
+    console.log(`[OK] ${keyring.length} Consortium Enterprise Quantum Identities provisioned.\n`);
 
     // 2. Mock ZK Threat Proof Payload
     const mockZKPayload = {
@@ -42,7 +42,7 @@ async function runPQCTest() {
     const attestation = pqcEngine.signThreatBlockQuantum('ORG-GOOG-103', mockZKPayload);
     const signDuration = Date.now() - t0;
 
-    console.log(`[✓] Hybrid Attestation generated in ${signDuration}ms!`);
+    console.log(`[OK] Hybrid Attestation generated in ${signDuration}ms!`);
     console.log(`    ├── Attestation ID : ${attestation.attestationId}`);
     console.log(`    ├── Signer Identity: ${attestation.orgAlias} (${attestation.orgId})`);
     console.log(`    ├── Dual-Layer     : ${attestation.dualLayer}`);
@@ -59,7 +59,7 @@ async function runPQCTest() {
         throw new Error(`PQC Verification Failed: ${verification.reason}`);
     }
 
-    console.log(`[✓] Verification Result: ✅ VALID (QUANTUM SHIELD ACTIVE)`);
+    console.log(`[OK] Verification Result: VALID (QUANTUM SHIELD ACTIVE)`);
     console.log(`    • Signer           : ${verification.signer}`);
     console.log(`    • Algorithm        : ${verification.algorithm}`);
     console.log(`    • Security Standard: ${verification.quantumSecurityLevel}`);
@@ -78,10 +78,10 @@ async function runPQCTest() {
     if (tamperResult.verified) {
         throw new Error('PQC Engine accepted a tampered signature!');
     }
-    console.log(`    • Tampered Attestation Accepted?: ✅ REJECTED (${tamperResult.reason})\n`);
+    console.log(`    • Tampered Attestation Accepted?: REJECTED (${tamperResult.reason})\n`);
 
     console.log('===============================================================');
-    console.log('  🎉 SUITE 10 PASSED: POST-QUANTUM CRYPTOGRAPHY 100% OPERATIONAL');
+    console.log('  SUITE 10 PASSED: POST-QUANTUM CRYPTOGRAPHY 100% OPERATIONAL');
     console.log('===============================================================\n');
 }
 

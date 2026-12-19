@@ -141,8 +141,8 @@ function main() {
     ];
     fs.writeFileSync(caddyfilePath, caddyLines.join('\n'), { encoding: 'utf8' });
 
-    console.log(`[✓] Hardened .env provisioned at ${envPath}`);
-    console.log(`[✓] Auto-HTTPS proxy configured at ${caddyfilePath}`);
+    console.log(`[OK] Hardened .env provisioned at ${envPath}`);
+    console.log(`[OK] Auto-HTTPS proxy configured at ${caddyfilePath}`);
     console.log(`    • Target Endpoint : https://${opts.domain}/`);
     console.log(`    • TLS Termination : ${tlsInternal ? 'Automatic Internal PKI CA (HTTPS)' : 'Automatic Public ACME TLS 1.3 (Let\'s Encrypt)'}`);
     console.log(`    • Secrets Status  : ${newlyGenerated.length ? `${newlyGenerated.length} fresh CSPRNG key(s) generated` : 'Preserved existing strong secrets'}`);
@@ -160,8 +160,8 @@ function main() {
 
     const security = new SecurityManager({ dataDir });
     const bootstrapExists = fs.existsSync(path.join(dataDir, 'bootstrap_admin_key.txt'));
-    console.log(`[✓] Security Vault synchronized (bootstrap_admin_key.txt purged: ${!bootstrapExists})`);
-    console.log(`[✓] Total active IAM keys in vault: ${security.apiKeys.filter(k => k.active).length}`);
+    console.log(`[OK] Security Vault synchronized (bootstrap_admin_key.txt purged: ${!bootstrapExists})`);
+    console.log(`[OK] Total active IAM keys in vault: ${security.apiKeys.filter(k => k.active).length}`);
 
     if (newlyGenerated.length > 0) {
         console.log('\n---------------------------------------------------------------');
@@ -174,7 +174,7 @@ function main() {
         console.log('---------------------------------------------------------------');
     }
 
-    console.log('[✓] Pre-flight provisioning complete. Ready for one-command launch.\n');
+    console.log('[OK] Pre-flight provisioning complete. Ready for one-command launch.\n');
 }
 
 main();

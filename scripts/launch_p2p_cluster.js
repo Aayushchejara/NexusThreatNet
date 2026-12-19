@@ -14,11 +14,11 @@ function sleep(ms) {
 
 async function runCluster() {
     console.log('===============================================================');
-    console.log('    🌐 NexusThreatNet: Multi-Node P2P Gossip Mesh Simulation       ');
+    console.log('    NexusThreatNet: Multi-Node P2P Gossip Mesh Simulation       ');
     console.log('===============================================================\n');
 
     const engine = await NexusThreatEngine.init();
-    console.log('[✓] Core ZK-SNARK engine initialized.\n');
+    console.log('[OK] Core ZK-SNARK engine initialized.\n');
 
     // Setup Consortium Merkle Tree
     const consortiumTree = await PoseidonMerkleTree.create(10);
@@ -73,10 +73,10 @@ async function runCluster() {
     await node3.start();
 
     // Allow P2P handshake negotiation
-    console.log('\n[⏳] Establishing P2P peer mesh connections...');
+    console.log('\n[WAIT] Establishing P2P peer mesh connections...');
     await sleep(2000);
 
-    console.log(`\n[✓] P2P Mesh Topology Established:`);
+    console.log(`\n[OK] P2P Mesh Topology Established:`);
     console.log(`    ├── Node 1 [GOOGLE-TAG-01]  Active Peers: ${node1.peers.size}`);
     console.log(`    ├── Node 2 [CROWDSTRIKE-02] Active Peers: ${node2.peers.size}`);
     console.log(`    └── Node 3 [JPMORGAN-03]    Active Peers: ${node3.peers.size}`);
@@ -85,7 +85,7 @@ async function runCluster() {
     // LIVE GOSSIP TEST: Node 1 (Google) generates a Zero-Knowledge Proof
     // -------------------------------------------------------------
     console.log('\n===============================================================');
-    console.log('   🔴 SIMULATION EVENT: Google TAG detects State-Sponsored APT');
+    console.log('   [EVENT] SIMULATION EVENT: Google TAG detects State-Sponsored APT');
     console.log('      Generating Groth16 zk-SNARK & Broadcasting to P2P Mesh...');
     console.log('===============================================================\n');
 
@@ -110,7 +110,7 @@ async function runCluster() {
         epoch
     });
 
-    console.log(`[✓] Google TAG generated ZK-Proof in ${Date.now() - startTime}ms.`);
+    console.log(`[OK] Google TAG generated ZK-Proof in ${Date.now() - startTime}ms.`);
     console.log(`    • Nullifier: ${proofPackage.metadata.nullifier}`);
     console.log(`    • Public Signals: Severity=5, Tactic=Defense Evasion`);
     console.log(`    • Private Info: 100% Retained in Google's internal enclave`);
@@ -121,10 +121,10 @@ async function runCluster() {
         publicSignals: proofPackage.publicSignals,
         metadata: { tags: { attackName: 'Lazarus MagicRAT Memory Hollow' } }
     });
-    console.log(`[✓] Node 1 committed threat to local Block #1`);
+    console.log(`[OK] Node 1 committed threat to local Block #1`);
 
     // Broadcast across P2P Mesh
-    console.log('\n[⚡] Broadcasting ZK-Proof payload across P2P mesh sockets...');
+    console.log('\n[SEND] Broadcasting ZK-Proof payload across P2P mesh sockets...');
     node1.broadcastThreat({
         proof: proofPackage.proof,
         publicSignals: proofPackage.publicSignals,
@@ -135,20 +135,20 @@ async function runCluster() {
     await sleep(2500);
 
     console.log('\n===============================================================');
-    console.log('   📊 P2P GOSSIP PROPAGATION AUDIT RESULTS');
+    console.log('   P2P GOSSIP PROPAGATION AUDIT RESULTS');
     console.log('===============================================================');
     console.log(`Node 1 (Google TAG):   Ledger Blocks: ${ledger1.blocks.length} | Spent Nullifiers: ${ledger1.spentNullifiers.size}`);
     console.log(`Node 2 (CrowdStrike):  Ledger Blocks: ${ledger2.blocks.length} | Spent Nullifiers: ${ledger2.spentNullifiers.size}`);
     console.log(`Node 3 (JPMorgan):     Ledger Blocks: ${ledger3.blocks.length} | Spent Nullifiers: ${ledger3.spentNullifiers.size}`);
 
     const allSynced = (ledger1.blocks.length === 2 && ledger2.blocks.length === 2 && ledger3.blocks.length === 2);
-    console.log(`\nAll Nodes Synchronized via Decentralized ZK Gossip?: ${allSynced ? '✅ YES (100% CONSISTENT)' : '❌ NO'}`);
+    console.log(`\nAll Nodes Synchronized via Decentralized ZK Gossip?: ${allSynced ? 'YES (100% CONSISTENT)' : 'NO'}`);
 
     // Cleanup sockets
     node1.stop();
     node2.stop();
     node3.stop();
-    console.log('\n[✓] P2P Mesh cluster stopped gracefully.');
+    console.log('\n[OK] P2P Mesh cluster stopped gracefully.');
     process.exit(0);
 }
 

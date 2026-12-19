@@ -7,7 +7,7 @@ const { NexusThreatEngine } = require('../core/zk_engine');
 
 async function testFleetPatch() {
     console.log('===============================================================');
-    console.log('   🛡️  NexusThreatNet: Fleet Patch & Compliance Attestation Test    ');
+    console.log('   NexusThreatNet: Fleet Patch & Compliance Attestation Test    ');
     console.log('===============================================================\n');
 
     const engine = await NexusThreatEngine.init();
@@ -41,14 +41,14 @@ async function testFleetPatch() {
         minTimestamp
     });
 
-    console.log(`[✓] Proof generated in ${proofRes.metadata.proofTimeMs}ms!`);
+    console.log(`[OK] Proof generated in ${proofRes.metadata.proofTimeMs}ms!`);
     console.log(`    ├── Compliance Commitment: ${proofRes.metadata.complianceCommitment}`);
 
     // Verification
     console.log('\n[+] Auditor / Cyber Insurer verifying Zero-Knowledge Compliance Proof...');
     const verifyRes = await engine.verifyFleetPatchProof(proofRes.proof, proofRes.publicSignals);
 
-    console.log(`[✓] Auditor Verification Result: ${verifyRes.isValid ? '✅ 100% COMPLIANT (MATHEMATICALLY PROVEN)' : '❌ NON-COMPLIANT'}`);
+    console.log(`[OK] Auditor Verification Result: ${verifyRes.isValid ? '100% COMPLIANT (MATHEMATICALLY PROVEN)' : 'NON-COMPLIANT'}`);
     console.log(`    • Verification Time: ${verifyRes.verifyTimeMs}ms`);
     console.log(`    • Leaked IP Addresses: ZERO (0)`);
     console.log(`    • Leaked Hostnames:    ZERO (0)`);
@@ -58,7 +58,7 @@ async function testFleetPatch() {
     }
 
     console.log('\n===============================================================');
-    console.log('   🎉 ZERO-KNOWLEDGE FLEET PATCH ATTESTATION 100% OPERATIONAL!');
+    console.log('   ZERO-KNOWLEDGE FLEET PATCH ATTESTATION 100% OPERATIONAL!');
     console.log('===============================================================\n');
 }
 

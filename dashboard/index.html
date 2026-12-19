@@ -1513,7 +1513,7 @@ Disclosed Payload:  0 Bytes (Verified Off-Chain)</div>
         <div class="modal-box">
             <div class="modal-header">
                 <h1 id="modal-title" style="color: var(--text-main); font-size: 14px; font-family: var(--font-heading);">Modal</h1>
-                <button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal()">✕</button>
+                <button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal()">&times;</button>
             </div>
             <div id="modal-content"></div>
         </div>
@@ -1581,7 +1581,7 @@ Disclosed Payload:  0 Bytes (Verified Off-Chain)</div>
             if (!container) return;
             const toast = document.createElement('div');
             toast.className = 'cyber-toast';
-            toast.innerHTML = `<strong style="color: var(--gold);">${type === 'error' ? '!' : '✓'}</strong><span>${escapeHtml(message)}</span>`;
+            toast.innerHTML = `<strong style="color: var(--gold);">${type === 'error' ? '!' : 'OK'}</strong><span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3500);
         }
@@ -1895,7 +1895,7 @@ Disclosed Payload:  0 Bytes (Verified Off-Chain)</div>
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
-                out.textContent = `[✓] PROOF COMMITTED: ${data.entryId}\nProver: ${data.proofTimeMs}ms | Verify: ${data.verificationTimeMs}ms\nBlock: ${data.blockHash.slice(0, 28)}...\nSOAR Playbook: ${data.soarExecutionId}`;
+                out.textContent = `[OK] PROOF COMMITTED: ${data.entryId}\nProver: ${data.proofTimeMs}ms | Verify: ${data.verificationTimeMs}ms\nBlock: ${data.blockHash.slice(0, 28)}...\nSOAR Playbook: ${data.soarExecutionId}`;
                 showToast(`Committed ${data.entryId} to ledger`);
                 fetchThreats();
                 fetchStatus();
@@ -1928,7 +1928,7 @@ Disclosed Payload:  0 Bytes (Verified Off-Chain)</div>
                 const res = await apiFetch(`${API_BASE}/api/threats/submit`, { method: 'POST', body: JSON.stringify(payload) });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
-                box.textContent = `[✓] Verified in ${data.verificationTimeMs}ms -> ${data.entryId}`;
+                box.textContent = `[OK] Verified in ${data.verificationTimeMs}ms -> ${data.entryId}`;
                 fetchThreats();
                 fetchStatus();
                 fetchSOAR();
@@ -2186,7 +2186,7 @@ Disclosed Payload:  0 Bytes (Verified Off-Chain)</div>
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
-                out.textContent = `[✓] Alert ${data.alert.triggerId} verified in ${data.alert.verifyTimeMs}ms -> SOAR ${data.soarExecutionId}`;
+                out.textContent = `[OK] Alert ${data.alert.triggerId} verified in ${data.alert.verifyTimeMs}ms -> SOAR ${data.soarExecutionId}`;
                 fetchDeception();
                 fetchSOAR();
                 fetchStatus();
@@ -2249,7 +2249,7 @@ Disclosed Payload:  0 Bytes (Verified Off-Chain)</div>
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
-                out.textContent = data.isMalicious ? `[!] MALICIOUS: ${data.alert.technique}\nSOAR: ${data.soarExecutionId}` : '[✓] Benign traffic flow.';
+                out.textContent = data.isMalicious ? `[!] MALICIOUS: ${data.alert.technique}\nSOAR: ${data.soarExecutionId}` : '[OK] Benign traffic flow.';
                 fetchNetworkHistory();
                 fetchThreats();
                 fetchSOAR();
@@ -2322,7 +2322,7 @@ APIs:      ${(a.detectedAPIs || []).map(x => escapeHtml(x)).join(', ') || 'None'
                             <div class="prob-bar-container"><div class="prob-bar-fill" style="width:${entropyPct}%;"></div></div>
                         </div>
                     `;
-                    consoleBox.textContent = `[✓] Analyzed ${a.fileName} — Risk: ${a.riskLevel}`;
+                    consoleBox.textContent = `[OK] Analyzed ${a.fileName} — Risk: ${a.riskLevel}`;
                 } catch (e) {
                     consoleBox.textContent = `[!] ${e.message}`;
                 }
@@ -2652,7 +2652,7 @@ APIs:      ${(a.detectedAPIs || []).map(x => escapeHtml(x)).join(', ') || 'None'
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
-                box.textContent = `[✓] Verified (${data.verifyTimeMs}ms) · Nullifier: ${data.bountyEscrowNullifier.slice(0, 24)}...`;
+                box.textContent = `[OK] Verified (${data.verifyTimeMs}ms) · Nullifier: ${data.bountyEscrowNullifier.slice(0, 24)}...`;
             } catch (e) { box.textContent = `[!] ${e.message}`; }
         }
 
@@ -2693,7 +2693,7 @@ APIs:      ${(a.detectedAPIs || []).map(x => escapeHtml(x)).join(', ') || 'None'
                 });
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.error);
-                box.textContent = `[✓] Signed with ML-DSA-87 (${data.attestation.signatureLengthBytes} bytes)\nVerified: ${data.verification.verified} · ${data.verification.quantumSecurityLevel}`;
+                box.textContent = `[OK] Signed with ML-DSA-87 (${data.attestation.signatureLengthBytes} bytes)\nVerified: ${data.verification.verified} · ${data.verification.quantumSecurityLevel}`;
                 fetchPQCAttestations();
             } catch (e) { box.textContent = `[!] ${e.message}`; }
         }
