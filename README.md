@@ -14,7 +14,7 @@ It demonstrates how participating organizations (such as banks, SOCs, or inciden
 - **Security policy & caveats:** [SECURITY.md](SECURITY.md)
 - **Protocol specification:** [docs/WHITEPAPER.md](docs/WHITEPAPER.md)
 - **Dual-node P2P demo video (1080p):** [docs/demo/live_2node_p2p_demo.mp4](docs/demo/live_2node_p2p_demo.mp4)
-- **Non-technical briefing (Hinglish PDF):** [docs/NexusThreatNet_Complete_Guide_Hinglish.pdf](docs/NexusThreatNet_Complete_Guide_Hinglish.pdf)
+- **User & executive guide (illustrated PDF):** [docs/NexusThreatNet_User_Guide.pdf](docs/NexusThreatNet_User_Guide.pdf)
 
 ---
 
@@ -81,11 +81,11 @@ All five circuits are implemented in `circuits/` and compiled to R1CS, WASM witn
 
 Host: `Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz`, `7.9 GB RAM`, `Node.js v24.16.0` (full breakdown in [docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md)):
 
-- `npm run audit`: **11/11 suites passed in 34.62s**
-- `anonymous_reporter`: prove `885 ms`, verify `34 ms` (tampered severity rejected)
-- `blind_ioc_match`: prove `496 ms` (zero-leaf padding rejected)
+- `npm run audit`: **11/11 suites passed in 37.03s**
+- `anonymous_reporter`: prove `825 ms`, verify `33 ms` (tampered severity rejected)
+- `blind_ioc_match`: prove `524 ms` (zero-leaf padding rejected)
 - Dual-node live P2P sync: peer verified incoming proof in `881 ms`, mined local block, fired `P2P_THREAT_SYNCED` over SSE, and persisted zero sender-identity string in receiver ledger JSON
-- `ML-DSA-87`: sign `3 ms`, verify `2 ms` (bit-flip tamper rejected)
+- `ML-DSA-87`: sign `3 ms`, verify `1 ms` (bit-flip tamper rejected)
 
 ---
 

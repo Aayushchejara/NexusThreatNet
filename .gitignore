@@ -19,5 +19,5 @@ bin/circom.exe
 data_demo_consortium/
 data_demo_*/
 
-# Keep the official Hinglish banking guide PDF in docs/
-!docs/NexusThreatNet_Complete_Guide_Hinglish.pdf
+# Keep the official English User & Executive Guide PDF in docs/
+!docs/NexusThreatNet_User_Guide.pdf
