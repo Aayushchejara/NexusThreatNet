@@ -1,0 +1,100 @@
+# ==============================================================================
+# NexusThreatNet Multi-Node Turnkey Enterprise Mesh Cluster + Auto-HTTPS
+# Single-command deploy: ./Deploy_Enterprise.sh  (or .\Deploy_Enterprise.ps1)
+# ==============================================================================
+
+services:
+  nexusthreat-proxy:
+    image: caddy:2-alpine
+    container_name: nexusthreat-proxy
+    restart: unless-stopped
+    depends_on:
+      nexusthreat-node-alpha:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    networks:
+      - nexus-threat-mesh
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  nexusthreat-node-alpha:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: nexusthreat-alpha
+    restart: unless-stopped
+    environment:
+      PORT: 4000
+      P2P_PORT: 6001
+      NODE_ENV: production
+      NODE_NAME: ${NODE_NAME:-NexusThreatNet-Genesis-Alpha}
+      NEXUSTHREATNET_DATA_DIR: /app/data
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      FORCE_SECURE_COOKIE: "true"
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://localhost}
+      ZK_ORG_ID: ${ZK_ORG_ID:-101}
+      ZK_ORG_NAME: ${ZK_ORG_NAME:-Primary Enterprise SOC}
+      ZK_ADMIN_API_KEY: ${ZK_ADMIN_API_KEY:-}
+      ZK_ANALYST_API_KEY: ${ZK_ANALYST_API_KEY:-}
+      ZK_SENSOR_API_KEY: ${ZK_SENSOR_API_KEY:-}
+      ZK_AUDITOR_API_KEY: ${ZK_AUDITOR_API_KEY:-}
+      ZK_SESSION_SECRET: ${ZK_SESSION_SECRET:-}
+      ZK_STORAGE_MASTER_KEY: ${ZK_STORAGE_MASTER_KEY:-}
+      ZK_HSM_MASTER_KEY: ${ZK_HSM_MASTER_KEY:-}
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "6001:6001"
+    networks:
+      - nexus-threat-mesh
+    volumes:
+      - alpha-ledger-data:/app/data
+
+  nexusthreat-node-beta:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: nexusthreat-beta
+    restart: unless-stopped
+    environment:
+      PORT: 4000
+      P2P_PORT: 6002
+      NODE_ENV: production
+      NODE_NAME: ${NODE_NAME:-NexusThreatNet-Peer-Beta}
+      NEXUSTHREATNET_DATA_DIR: /app/data
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      FORCE_SECURE_COOKIE: "true"
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://localhost}
+      ZK_ORG_ID: 102
+      ZK_ORG_NAME: Secondary Enterprise SOC
+      PEERS: ws://nexusthreat-alpha:6001
+      ZK_ADMIN_API_KEY: ${ZK_ADMIN_API_KEY:-}
+      ZK_ANALYST_API_KEY: ${ZK_ANALYST_API_KEY:-}
+      ZK_SENSOR_API_KEY: ${ZK_SENSOR_API_KEY:-}
+      ZK_AUDITOR_API_KEY: ${ZK_AUDITOR_API_KEY:-}
+      ZK_SESSION_SECRET: ${ZK_SESSION_SECRET:-}
+      ZK_STORAGE_MASTER_KEY: ${ZK_STORAGE_MASTER_KEY:-}
+      ZK_HSM_MASTER_KEY: ${ZK_HSM_MASTER_KEY:-}
+    ports:
+      - "127.0.0.1:4001:4000"
+      - "6002:6002"
+    depends_on:
+      - nexusthreat-node-alpha
+    networks:
+      - nexus-threat-mesh
+    volumes:
+      - beta-ledger-data:/app/data
+
+networks:
+  nexus-threat-mesh:
+    driver: bridge
+
+volumes:
+  alpha-ledger-data:
+  beta-ledger-data:
+  caddy-data:
+  caddy-config:

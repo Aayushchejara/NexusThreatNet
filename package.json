@@ -1,0 +1,51 @@
+{
+  "name": "nexusthreatnet",
+  "version": "3.0.0",
+  "description": "Zero-knowledge threat intelligence node with Groth16 circuits, ML-DSA-87 attestations, Ed25519 P2P gossip, and TAXII 2.1",
+  "main": "node/threat_node.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node node/threat_node.js",
+    "enterprise:setup": "node scripts/enterprise_setup.js",
+    "test": "node scripts/test_engine.js",
+    "test:p2p": "node scripts/launch_p2p_cluster.js",
+    "test:contracts": "node scripts/test_contracts.js",
+    "test:fleet": "node scripts/test_fleet_patch.js",
+    "test:sensor": "node scripts/test_autonomous_sensor.js",
+    "test:enterprise": "node scripts/test_enterprise_modules.js",
+    "test:deception": "node scripts/test_honeytoken_deception.js",
+    "test:mastermind": "node scripts/test_mastermind_suite.js",
+    "test:poc": "node scripts/test_exploit_poc.js",
+    "test:pqc": "node scripts/test_pqc_hybrid.js",
+    "test:all": "node scripts/run_full_system_audit.js",
+    "audit": "node scripts/run_full_system_audit.js",
+    "cli": "node cli/nexusthreat.js"
+  },
+  "bin": {
+    "nexusthreat": "./cli/nexusthreat.js"
+  },
+  "keywords": [
+    "zero-knowledge",
+    "zk-snark",
+    "groth16",
+    "cybersecurity",
+    "threat-intelligence",
+    "stix-2.1",
+    "sigmahq",
+    "circom",
+    "p2p"
+  ],
+  "author": "Aayushchejara",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "dependencies": {
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "snarkjs": "^0.7.6",
+    "ws": "^8.18.0"
+  }
+}

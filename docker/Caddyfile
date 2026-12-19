@@ -1,0 +1,14 @@
+# Default Enterprise Auto-HTTPS Configuration (internal PKI CA for instant deploy;
+# run `node scripts/enterprise_setup.js --domain soc.yourdomain.com` for public ACME TLS 1.3)
+https://localhost {
+    tls internal
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        -Server
+    }
+    reverse_proxy nexusthreat-node-alpha:4000 {
+        header_up X-Forwarded-Proto https
+    }
+}

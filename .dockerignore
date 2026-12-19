@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.git
+.github
+.vscode
+.env
+.env.*
+secrets/
+handoff_*.txt
+handoff_*.json
+*.pdf
+*.bak
+data/
+data_test_*
+bin/circom.exe
+data_demo_consortium/
+data_demo_*/

@@ -1,0 +1,23 @@
+node_modules/
+npm-debug.log
+.git/
+.github/
+.vscode/
+.env
+.env.*
+*.pdf
+*.bak
+*.log
+data/
+data_test_*/
+secrets/
+handoff_*.txt
+handoff_*.json
+bin/circom.exe
+
+# Demo runtime vaults/keys
+data_demo_consortium/
+data_demo_*/
+
+# Keep the official Hinglish banking guide PDF in docs/
+!docs/NexusThreatNet_Complete_Guide_Hinglish.pdf

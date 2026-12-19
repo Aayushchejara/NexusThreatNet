@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusThreatNet — NEXUS Enterprise Zero-Knowledge Cyber Defense</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* STRICT 3-COLOR PALETTE: Charcoal (#28252b), Dusty Purple (#716182), Gold (#f9c04b) */
+            --bg-base: #28252b;
+            --bg-surface: #221f25;
+            --bg-card: #302c35;
+            --bg-card-hover: #37323d;
+            --bg-input: #1e1b21;
+
+            --purple: #716182;
+            --purple-bright: #9886ab;
+            --purple-soft: rgba(113, 97, 130, 0.22);
+            --border: rgba(113, 97, 130, 0.38);
+
+            --gold: #f9c04b;
+            --gold-bright: #fed574;
+            --gold-soft: rgba(249, 192, 75, 0.14);
+            --gold-shelf: #8c6614;
+
+            --text-main: #f7f4ed;
+            --text-muted: #a99ab8;
+            --text-dim: #716182;
+
+            --font-brand: 'Syne', 'Segoe UI', system-ui, sans-serif;
+            --font-heading: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+            --font-metric: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+            --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: radial-gradient(circle at 82% 14%, rgba(113, 97, 130, 0.18) 0%, transparent 48%),
+                              radial-gradient(circle at 12% 72%, rgba(113, 97, 130, 0.10) 0%, transparent 45%);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Minimal Header */
+        header {
+            background: rgba(34, 31, 37, 0.94);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-diamond {
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            box-shadow: 0 0 10px rgba(249, 192, 75, 0.45);
+        }
+
+        .logo-title {
+            font-family: var(--font-brand);
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-sub {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--purple-bright);
+            border: 1px solid var(--border);
+            padding: 2px 6px;
+            border-radius: 3px;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .auth-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-family: var(--font-heading);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .auth-pill:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .auth-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--purple-bright);
+        }
+
+        .auth-dot.authenticated {
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        .btn-gold-pill {
+            background: var(--gold);
+            color: var(--bg-base);
+            border: none;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-family: var(--font-heading);
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.14s ease, background 0.14s ease;
+        }
+
+        .btn-gold-pill:hover {
+            background: var(--gold-bright);
+            transform: translateY(-1px);
+        }
+
+        .main-container {
+            max-width: 1480px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 18px 24px 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Nocturne-Inspired Editorial Hero Banner (Charcoal + Dusty Purple + Gold) */
+        .hero-editorial {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px 28px;
+            display: grid;
+            grid-template-columns: 1.25fr auto;
+            align-items: center;
+            gap: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-words {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .hero-display {
+            font-family: var(--font-metric);
+            font-size: clamp(32px, 4.2vw, 52px);
+            font-weight: 900;
+            line-height: 0.92;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-display .word-purple { color: var(--purple); display: block; }
+        .hero-display .word-gold { color: var(--gold); display: block; }
+
+        .hero-tagline {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline-pill {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-family: var(--font-heading);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .btn-outline-pill:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Signature Dusty Purple Artwork Card + Gold Solar Disc + Vinyl Orbit */
+        .hero-emblem-stage {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-right: 48px;
+        }
+
+        .vinyl-disc {
+            position: absolute;
+            right: 4px;
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            background: repeating-radial-gradient(circle, #19171c 0px, #19171c 4px, #252229 5px, #19171c 6px);
+            border: 1px solid rgba(113, 97, 130, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slowSpin 18s linear infinite;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+        }
+
+        .vinyl-core {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vinyl-spindle {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--bg-base);
+        }
+
+        .emblem-square {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(145deg, #7c6b8e, #5a4c69);
+            border-radius: 4px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px;
+            z-index: 2;
+        }
+
+        .emblem-sun {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 28px rgba(249, 192, 75, 0.55);
+            margin: 6px auto 0;
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        .emblem-label {
+            font-family: var(--font-metric);
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: 0.4px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 22px rgba(249, 192, 75, 0.45); transform: scale(1); }
+            50% { box-shadow: 0 0 34px rgba(249, 192, 75, 0.72); transform: scale(1.03); }
+        }
+
+        /* Compact Telemetry Bar */
+        .telemetry-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 11px;
+            font-family: var(--font-mono);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .telemetry-item { display: flex; align-items: center; gap: 6px; }
+        .telemetry-label { color: var(--purple-bright); font-weight: 700; font-size: 10px; }
+        .telemetry-val { color: var(--gold); font-weight: 600; }
+
+        /* Metric Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 720px) {
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-editorial { grid-template-columns: 1fr; }
+            .hero-emblem-stage { display: none; }
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .metric-title {
+            font-family: var(--font-heading);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+        }
+
+        .metric-value {
+            font-family: var(--font-metric);
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .metric-sub {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--purple-bright);
+        }
+
+        /* Command Tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .nav-tab {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-main);
+            border-color: var(--purple-bright);
+        }
+
+        .nav-tab.active {
+            background: var(--gold);
+            color: var(--bg-base);
+            border-color: var(--gold);
+            font-weight: 800;
+        }
+
+        .view-section { animation: viewReveal 0.16s ease; }
+        .view-section.hidden { display: none; }
+
+        @keyframes viewReveal {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-columns {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 1080px) {
+            .dashboard-columns { grid-template-columns: 1fr; }
+        }
+
+        .panel-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .panel-title {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-count {
+            background: var(--purple-soft);
+            color: var(--gold);
+            border: 1px solid var(--border);
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+        }
+
+        .threat-filter-bar { display: flex; gap: 8px; align-items: center; }
+        .threat-filter-bar input { flex: 1; }
+        .filter-pills { display: flex; gap: 4px; }
+
+        .filter-pill {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-heading);
+        }
+
+        .filter-pill.active {
+            background: var(--gold);
+            color: var(--bg-base);
+            border-color: var(--gold);
+            font-weight: 800;
+        }
+
+        .threat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 490px;
+            overflow-y: auto;
+        }
+
+        .threat-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: border-color 0.15s ease;
+        }
+
+        .threat-item:hover { border-color: var(--gold); }
+        .threat-item-top { display: flex; justify-content: space-between; align-items: center; }
+
+        .threat-id {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 11px;
+            color: var(--gold);
+        }
+
+        .severity-badge {
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 3px;
+            font-family: var(--font-heading);
+        }
+
+        .sev-5 { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold); }
+        .sev-4 { background: var(--purple-soft); color: var(--purple-bright); border: 1px solid var(--purple); }
+        .sev-3 { background: rgba(113, 97, 130, 0.12); color: var(--text-muted); border: 1px solid var(--border); }
+
+        .tag-pill {
+            font-size: 9.5px;
+            color: var(--gold);
+            background: var(--gold-soft);
+            border: 1px solid rgba(249, 192, 75, 0.3);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: var(--font-mono);
+        }
+
+        .threat-name { font-size: 12.5px; font-weight: 700; color: var(--text-main); }
+
+        .threat-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 10.5px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            flex-wrap: wrap;
+        }
+
+        .threat-meta code { color: var(--purple-bright); }
+        .threat-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+
+        .btn-action {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--gold);
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-family: var(--font-heading);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-action:hover {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+        }
+
+        .btn-action.btn-accent {
+            background: var(--gold);
+            color: var(--bg-base);
+            border-color: var(--gold);
+        }
+
+        .btn-action.btn-accent:hover { background: var(--gold-bright); }
+
+        .btn-submit {
+            background: var(--gold);
+            color: var(--bg-base);
+            border: 1px solid var(--gold-bright);
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: var(--font-heading);
+            box-shadow: 0 3px 0 var(--gold-shelf);
+            transition: all 0.14s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover { background: var(--gold-bright); transform: translateY(-1px); }
+        .btn-submit:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--gold-shelf); }
+
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-group label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        input, select, textarea {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 5px;
+            padding: 8px 10px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(249, 192, 75, 0.18);
+        }
+
+        .console-box {
+            background: #1a171d;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 10px 12px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--gold);
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-x: auto;
+        }
+
+        /* File Dropzone */
+        .dropzone {
+            border: 1.5px dashed var(--purple-bright);
+            background: var(--bg-input);
+            border-radius: 8px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+        }
+
+        /* SOAR & Graph Helpers */
+        .soar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .soar-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .soar-card-header { display: flex; justify-content: space-between; align-items: center; }
+
+        .soar-subsystem-tag {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .subsystem-gold { background: var(--gold-soft); color: var(--gold); }
+        .subsystem-purple { background: var(--purple-soft); color: var(--purple-bright); }
+
+        .prob-bar-container {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-input);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .prob-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple), var(--gold));
+        }
+
+        .graph-metrics-hud {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .graph-stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .graph-stat-label { font-size: 11px; color: var(--text-muted); font-family: var(--font-heading); }
+        .graph-stat-num { font-size: 15px; font-weight: 800; font-family: var(--font-mono); color: var(--gold); }
+
+        /* Native Modal Dialog */
+        dialog.modal-dialog {
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            width: min(92vw, 660px);
+            max-height: 86vh;
+            overflow: hidden;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+        }
+
+        dialog.modal-dialog[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        dialog.modal-dialog:modal {
+            overscroll-behavior: contain;
+        }
+
+        dialog.modal-dialog::backdrop {
+            background: rgba(20, 18, 22, 0.82);
+            backdrop-filter: blur(4px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+
+        .modal-box {
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .modal-close:hover { color: var(--gold); }
+
+        .cyber-toast {
+            background: var(--bg-card);
+            border-left: 3px solid var(--gold);
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 10px 14px;
+            color: var(--text-main);
+            font-size: 11.5px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 260px;
+            max-width: 380px;
+            pointer-events: auto;
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-input); }
+        ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-group">
+            <div class="logo-diamond"></div>
+            <div class="logo-title">
+                <span>NEXUSTHREATNET</span>
+                <span class="logo-sub">ENTERPRISE</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="auth-pill" id="header-auth-btn" onclick="openAuthModal()">
+                <span class="auth-dot" id="header-auth-dot"></span>
+                <span id="header-auth-label">Sign In Required</span>
+            </button>
+            <button class="btn-gold-pill" onclick="switchTab('security')">IAM &amp; Audit</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Editorial Nocturne-Inspired Hero Banner -->
+        <div class="hero-editorial">
+            <div class="hero-words">
+                <div class="hero-display">
+                    <span class="word-purple">ZERO</span>
+                    <span class="word-gold">EXPOSURE</span>
+                </div>
+                <div class="hero-tagline">Groth16 zk-SNARK · NIST FIPS 204 ML-DSA-87 · TAXII 2.1</div>
+                <div class="hero-cta-row">
+                    <button class="btn-gold-pill" onclick="switchTab('threats')">Submit Threat Proof</button>
+                    <button class="btn-outline-pill" onclick="switchTab('binary')">Inspect Binary</button>
+                    <button class="btn-outline-pill" onclick="switchTab('pqc')">PQC Shield</button>
+                </div>
+            </div>
+            <div class="hero-emblem-stage">
+                <div class="vinyl-disc">
+                    <div class="vinyl-core"><div class="vinyl-spindle"></div></div>
+                </div>
+                <div class="emblem-square">
+                    <div class="emblem-sun"></div>
+                    <div class="emblem-label">NEXUS<br>MESH</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Telemetry Strip -->
+        <div class="telemetry-strip">
+            <div class="telemetry-item">
+                <span class="telemetry-label">CIRCUITS</span>
+                <span class="telemetry-val">5/5 Groth16</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="telemetry-label">MERKLE ROOT</span>
+                <span class="telemetry-val" id="telemetry-root">Loading...</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="telemetry-label">QUANTUM</span>
+                <span class="telemetry-val" style="color: var(--purple-bright);">ML-DSA-87 Active</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="telemetry-label">LEDGER</span>
+                <span class="telemetry-val" id="telemetry-integrity">Verifying...</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="telemetry-label">STREAM</span>
+                <span class="telemetry-val" id="telemetry-sse" style="color: var(--purple-bright);">SSE Standby</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="telemetry-label">FEED</span>
+                <span class="telemetry-val" style="color: var(--purple-bright);">OASIS TAXII 2.1</span>
+            </div>
+        </div>
+
+        <!-- 4 Executive Metric Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Verified Proofs</div>
+                <div class="metric-value" id="val-threats">--</div>
+                <div class="metric-sub">Hash-Chained</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Consortium</div>
+                <div class="metric-value" id="val-members">--</div>
+                <div class="metric-sub">Enrolled Orgs</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Containment</div>
+                <div class="metric-value" id="val-soar-actions">--</div>
+                <div class="metric-sub">SOAR Actions</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Posture</div>
+                <div class="metric-value">ENFORCED</div>
+                <div class="metric-sub">Zero Trust RBAC</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" id="tab-threats" onclick="switchTab('threats')">Threats</button>
+            <button class="nav-tab" id="tab-soar" onclick="switchTab('soar')">SOAR (<span id="tab-soar-count">0</span>)</button>
+            <button class="nav-tab" id="tab-ai" onclick="switchTab('ai')">Attribution</button>
+            <button class="nav-tab" id="tab-deception" onclick="switchTab('deception')">Honeytokens (<span id="val-canaries-count">0</span>)</button>
+            <button class="nav-tab" id="tab-taxii" onclick="switchTab('taxii')">TAXII / STIX</button>
+            <button class="nav-tab" id="tab-network" onclick="switchTab('network')">Network (<span id="val-network-count">0</span>)</button>
+            <button class="nav-tab" id="tab-binary" onclick="switchTab('binary')">Binary Upload</button>
+            <button class="nav-tab" id="tab-governance" onclick="switchTab('governance')">HSM &amp; MPC</button>
+            <button class="nav-tab" id="tab-security" onclick="switchTab('security')">IAM &amp; Audit</button>
+            <button class="nav-tab" id="tab-bounty" onclick="switchTab('bounty')">Bounty Escrow</button>
+            <button class="nav-tab" id="tab-pqc" onclick="switchTab('pqc')">PQC Shield</button>
+            <button class="nav-tab" id="tab-graph" onclick="switchTab('graph')">Graph &amp; MITRE</button>
+        </div>
+
+        <!-- VIEW 1: THREATS & PROVER -->
+        <div class="view-section" id="view-threats">
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span>Verified Threat Ledger</span>
+                            <span class="badge-count" id="badge-stream-count">0</span>
+                        </div>
+                        <button class="btn-action" onclick="fetchThreats()">Refresh</button>
+                    </div>
+
+                    <div class="threat-filter-bar">
+                        <input type="text" id="threat-search-input" placeholder="Search indicator, tactic, threat ID..." oninput="renderFilteredThreats()">
+                        <div class="filter-pills">
+                            <button class="filter-pill active" data-sev="all" onclick="setSeverityFilter('all')">All</button>
+                            <button class="filter-pill" data-sev="5" onclick="setSeverityFilter('5')">Sev 5</button>
+                            <button class="filter-pill" data-sev="4" onclick="setSeverityFilter('4')">Sev 4</button>
+                            <button class="filter-pill" data-sev="3" onclick="setSeverityFilter('3')">Sev 3</button>
+                        </div>
+                    </div>
+                    <div class="threat-list" id="threat-list-container">
+                        <div style="text-align: center; color: var(--text-muted); padding: 30px;">Loading...</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Broadcast Real Threat Proof</span></div>
+                            <span class="badge-count">GROTH16</span>
+                        </div>
+
+                        <form id="prover-form" onsubmit="handleLocalThreatMint(event)" style="display: flex; flex-direction: column; gap: 10px;">
+                            <div class="form-group">
+                                <label>MITRE Tactic</label>
+                                <select id="tactic-select">
+                                    <option value="11" selected>T11 — Command &amp; Control</option>
+                                    <option value="6">T06 — Credential Access</option>
+                                    <option value="1">T01 — Initial Access</option>
+                                    <option value="2">T02 — Execution</option>
+                                    <option value="5">T05 — Defense Evasion</option>
+                                    <option value="10">T10 — Exfiltration</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Observed Indicator / Hash / Domain</label>
+                                <input type="text" id="threat-indicator" placeholder="e.g. 198.51.100.42 or sha256..." required>
+                            </div>
+                            <div class="form-group">
+                                <label>Campaign / Attack Label</label>
+                                <input type="text" id="threat-desc" placeholder="e.g. Unattributed C2 Ingress" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Severity</label>
+                                <select id="severity-select">
+                                    <option value="5" selected>5 — CRITICAL</option>
+                                    <option value="4">4 — HIGH</option>
+                                    <option value="3">3 — MEDIUM</option>
+                                </select>
+                            </div>
+                            <button type="submit" id="btn-broadcast" class="btn-submit">Mint &amp; Commit ZK Proof</button>
+                        </form>
+
+                        <button class="btn-outline-pill" style="width: 100%;" onclick="openExternalProofModal()">Ingest External Peer Proof JSON</button>
+
+                        <div class="console-box" id="console-output">[READY] Authenticated node vault ready.</div>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Blind IOC Match &amp; Register</span></div>
+                            <span class="badge-count">PSI</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Indicator (SHA-256 / IP / Domain / Field)</label>
+                            <input type="text" id="ioc-query-input" placeholder="SHA-256 hash, IP address, or malicious domain">
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn-action btn-accent" style="flex: 1;" onclick="runBlindQuery()">Blind Query</button>
+                            <button class="btn-action" style="flex: 1;" onclick="registerIOC()">Register IOC</button>
+                        </div>
+                        <div id="blind-result" style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);"></div>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Fleet Compliance Attestation</span></div>
+                            <span class="badge-count">LIVE HOSTS</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <div class="form-group">
+                                <label>CVE Target</label>
+                                <input type="text" id="compliance-cve" placeholder="CVE-2026-..." value="CVE-2026-9999">
+                            </div>
+                            <div class="form-group">
+                                <label>Auditor Nonce</label>
+                                <input type="text" id="compliance-nonce" placeholder="Numeric audit nonce" value="778899">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end;">
+                            <div class="form-group">
+                                <label>Check-In Host ID (Need 4 Hosts)</label>
+                                <input type="text" id="compliance-host-id" placeholder="e.g. prod-api-01.corp">
+                            </div>
+                            <button class="btn-action" onclick="checkInComplianceHost()">Check-In Host</button>
+                        </div>
+                        <button class="btn-action btn-accent" onclick="runComplianceAudit()">Prove Fleet Compliance</button>
+                        <div id="compliance-result" style="font-size: 11px; font-family: var(--font-mono); color: var(--text-muted);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: SOAR AUTONOMOUS CONTAINMENT -->
+        <div class="view-section hidden" id="view-soar">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div class="panel-title"><span>SOAR Autonomous Containment Log</span></div>
+                    <button class="btn-action" onclick="fetchSOAR()">Refresh</button>
+                </div>
+                <div id="soar-audit-container" style="display: flex; flex-direction: column; gap: 12px;">Loading...</div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: AI ATTRIBUTION -->
+        <div class="view-section hidden" id="view-ai">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <div class="panel-title"><span>Kill-Chain Attribution &amp; Forecasting</span></div>
+                    <button class="btn-action" onclick="fetchAIOverview()">Refresh</button>
+                </div>
+                <div id="ai-overview-container" style="display: flex; flex-direction: column; gap: 12px;">Loading...</div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: HONEYTOKENS -->
+        <div class="view-section hidden" id="view-deception">
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Production Canary Traps</span></div>
+                        <button class="btn-action" onclick="fetchDeception()">Refresh</button>
+                    </div>
+                    <div id="canary-traps-list" style="display: flex; flex-direction: column; gap: 8px;">Loading...</div>
+                    <div class="panel-header" style="margin-top: 8px;">
+                        <div class="panel-title"><span>Verified Trigger Events</span></div>
+                    </div>
+                    <div id="canary-audit-list" style="display: flex; flex-direction: column; gap: 8px;">None</div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Deploy New Canary Trap</span></div>
+                            <span class="badge-count">DECOY</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Decoy Name</label>
+                            <input type="text" id="new-canary-name" placeholder="e.g. Prod AWS Root Credential">
+                        </div>
+                        <div class="form-group">
+                            <label>Trap Type</label>
+                            <select id="new-canary-type">
+                                <option value="AWS_IAM_ACCESS_KEY">Cloud IAM API Key</option>
+                                <option value="KERB_SPN">Active Directory Kerberos SPN</option>
+                                <option value="DB_CRED">Database Credential</option>
+                                <option value="SSH_KEY">Privileged Root SSH Key</option>
+                                <option value="WEB_CANARY">Internal Web Token</option>
+                            </select>
+                        </div>
+                        <button class="btn-action btn-accent" onclick="registerCanary()">Arm Decoy</button>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Intrusion Webhook Dispatch</span></div>
+                            <span class="badge-count">CIRCUIT 4</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Canary ID</label>
+                            <select id="select-trip-canary"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Adversary Source IP</label>
+                            <input type="text" id="trip-adv-ip" placeholder="e.g. 185.220.101.42">
+                        </div>
+                        <button class="btn-action" onclick="triggerCanaryAlert()">Process Intrusion Alert</button>
+                        <div class="console-box" id="deception-result">[READY]</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 5: TAXII & STIX -->
+        <div class="view-section hidden" id="view-taxii">
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>OASIS TAXII 2.1 Server</span></div>
+                        <button class="btn-action" onclick="fetchLiveSTIX()">Query Feed</button>
+                    </div>
+                    <div class="console-box">Discovery:   GET <span id="taxii-discovery-url">/taxii2/</span>
+API Root:    GET <span id="taxii-root-url">/taxii2/api1/</span>
+Collections: GET <span id="taxii-collections-url">/taxii2/api1/collections/</span>
+Manifest:    GET <span id="taxii-manifest-url">/taxii2/api1/collections/91a48c94-1a22-4876-b51c-42a1b947a111/manifest/</span>
+Objects:     GET <span id="taxii-objects-url">/taxii2/api1/collections/91a48c94-1a22-4876-b51c-42a1b947a111/objects/?limit=100</span></div>
+                    <div class="console-box" id="taxii-live-preview" style="max-height: 240px;">Awaiting query...</div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Ingest Real STIX 2.1 Bundle</span></div>
+                        <span class="badge-count">PARSER</span>
+                    </div>
+                    <textarea id="stix-json-input" rows="10" placeholder="Paste valid OASIS STIX 2.1 JSON bundle..."></textarea>
+                    <button class="btn-action btn-accent" onclick="ingestRealSTIX()">Parse &amp; Map to BN128</button>
+                    <div class="console-box" id="stix-ingest-result">[READY]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 6: NETWORK TELEMETRY -->
+        <div class="view-section hidden" id="view-network">
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Captured Anomalous Flows</span></div>
+                        <span class="badge-count" id="badge-network-count">0</span>
+                    </div>
+                    <div id="network-list-container">Loading...</div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Packet Flow Analyzer</span></div>
+                        <span class="badge-count">JITTER / ENTROPY</span>
+                    </div>
+                    <div class="form-group">
+                        <label>DNS Query String</label>
+                        <input type="text" id="net-dns-query" placeholder="Suspicious domain or tunnel query...">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <div class="form-group">
+                            <label>Src IP</label>
+                            <input type="text" id="net-src-ip" placeholder="10.0.4.12" value="10.0.4.12">
+                        </div>
+                        <div class="form-group">
+                            <label>Dst IP</label>
+                            <input type="text" id="net-dst-ip" placeholder="198.51.100.88" value="198.51.100.88">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <div class="form-group">
+                            <label>Protocol</label>
+                            <input type="text" id="net-protocol" value="DNS/UDP">
+                        </div>
+                        <div class="form-group">
+                            <label>Inter-Arrival (ms)</label>
+                            <input type="text" id="net-packet-intervals" value="5000, 5030, 4980, 5015">
+                        </div>
+                    </div>
+                    <button class="btn-action btn-accent" onclick="runFlowInspection()">Inspect &amp; Attest Flow</button>
+                    <div class="console-box" id="network-analysis-result">[READY]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 7: REAL BINARY FILE UPLOAD -->
+        <div class="view-section hidden" id="view-binary">
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Binary Forensic Telemetry</span></div>
+                        <span class="badge-count" id="binary-format-badge">AWAITING FILE</span>
+                    </div>
+                    <div id="binary-telemetry-container" style="color: var(--text-muted); font-size: 12px; padding: 20px 0;">
+                        Upload an authentic PE32, ELF, Mach-O, PDF, or binary artifact on the right to compute Shannon entropy, extract imports, calculate imphash, and map to BN128 Poseidon field.
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Artifact Upload Dissector</span></div>
+                        <span class="badge-count">REAL BYTES</span>
+                    </div>
+                    <div class="dropzone" id="binary-dropzone" onclick="document.getElementById('binary-file-input').click()">
+                        <div style="color: var(--gold); font-family: var(--font-heading); font-weight: 700; font-size: 13px;">
+                            Drop Executable or Click to Browse
+                        </div>
+                        <div style="color: var(--text-muted); font-size: 11px; margin-top: 4px;">
+                            Supports .exe, .dll, .elf, .bin, .pdf (Max 10MB)
+                        </div>
+                    </div>
+                    <input type="file" id="binary-file-input" style="display: none;" onchange="handleBinaryFileInput(event)">
+                    <div class="console-box" id="binary-console-result">[READY] Waiting for local file upload.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 8: HSM & MPC GOVERNANCE -->
+        <div class="view-section hidden" id="view-governance">
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>HSM Enclave &amp; FIPS Key Custody</span></div>
+                        <span class="badge-count" id="hsm-status-badge">ACTIVE</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; font-family: var(--font-mono); font-size: 11px;">
+                        <div style="background: var(--bg-input); padding: 10px; border-radius: 5px; border: 1px solid var(--border);">
+                            <span style="color: var(--text-muted);">Enclave ID</span>
+                            <div style="color: var(--text-main); font-weight: 700;" id="hsm-enclave-id">--</div>
+                        </div>
+                        <div style="background: var(--bg-input); padding: 10px; border-radius: 5px; border: 1px solid var(--border);">
+                            <span style="color: var(--text-muted);">Fingerprint</span>
+                            <div style="color: var(--gold);" id="hsm-fingerprint">--</div>
+                        </div>
+                        <div style="background: var(--bg-input); padding: 10px; border-radius: 5px; border: 1px solid var(--border);">
+                            <span style="color: var(--text-muted);">Hardware Slots</span>
+                            <div style="color: var(--gold); font-weight: 700;" id="hsm-slots">--</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="btn-action" onclick="issueHSMSeal()">Issue ECDSA Seal</button>
+                        <div id="hsm-seal-status" style="font-family: var(--font-mono); font-size: 11px; color: var(--gold);"></div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Threshold MPC Governance (3-of-5)</span></div>
+                        <button class="btn-action" onclick="fetchGovernance()">Refresh</button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px;">
+                        <input type="text" id="prop-title" placeholder="Proposal title (e.g. Rotate Consortium Root)">
+                        <select id="prop-action">
+                            <option value="UPDATE_CONSORTIUM_ROOT">UPDATE_CONSORTIUM_ROOT</option>
+                            <option value="SLASH_MALICIOUS_NODE">SLASH_MALICIOUS_NODE</option>
+                            <option value="EXPAND_CONSORTIUM">EXPAND_CONSORTIUM</option>
+                        </select>
+                    </div>
+                    <button class="btn-action btn-accent" style="align-self: flex-start;" onclick="submitProposal()">Submit Proposal</button>
+                    <div id="governance-proposals-container" style="display: flex; flex-direction: column; gap: 10px;">Loading...</div>
+                </div>
+
+                <div class="dashboard-columns">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Consortium &amp; Reputation Leaderboard</span></div>
+                            <button class="btn-action" onclick="fetchConsortiumAndReputation()">Refresh</button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 0.7fr 1.1fr 1.4fr auto; gap: 6px;">
+                            <input type="text" id="enroll-org-id" placeholder="Org ID (e.g. 205)">
+                            <input type="text" id="enroll-org-name" placeholder="Org Name">
+                            <input type="text" id="enroll-org-commit" placeholder="Poseidon Commitment">
+                            <button class="btn-action btn-accent" onclick="enrollConsortiumMember()">Enroll</button>
+                        </div>
+                        <div id="consortium-rep-container" style="display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto;">Loading...</div>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Encrypted Forensic Vault (AES-256-GCM)</span></div>
+                            <button class="btn-action" onclick="fetchStorageVault()">Refresh</button>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <input type="text" id="vault-pin-title" placeholder="Bundle Title" value="SOC Memory Forensics">
+                            <input type="text" id="vault-pin-threat" placeholder="Threat ID" value="THT-ENTERPRISE">
+                        </div>
+                        <textarea id="vault-pin-json" rows="2" placeholder='{"ioc":"198.51.100.42","notes":"Encrypted sample"}'></textarea>
+                        <button class="btn-action btn-accent" style="align-self: flex-start;" onclick="pinEncryptedBundleUI()">Pin Encrypted Bundle</button>
+                        <div id="storage-vault-list" style="display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto;">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 9: ENTERPRISE IAM & SECURITY AUDIT (NO SIMULATIONS) -->
+        <div class="view-section hidden" id="view-security">
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>API Key &amp; Role Management</span></div>
+                        <button class="btn-action" onclick="fetchSecurityCenter()">Refresh</button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1.4fr 0.9fr 0.9fr auto; gap: 8px;">
+                        <input type="text" id="new-key-name" placeholder="Service / Analyst Name">
+                        <select id="new-key-role">
+                            <option value="ANALYST">ANALYST</option>
+                            <option value="SENSOR">SENSOR</option>
+                            <option value="AUDITOR">AUDITOR</option>
+                            <option value="ADMIN">ADMIN</option>
+                        </select>
+                        <select id="new-key-ttl">
+                            <option value="90">TTL: 90 Days</option>
+                            <option value="30">TTL: 30 Days</option>
+                            <option value="365">TTL: 365 Days</option>
+                            <option value="0">No Expiry</option>
+                        </select>
+                        <button class="btn-action btn-accent" onclick="issueScopedKey()">Issue Key</button>
+                    </div>
+                    <div class="console-box hidden" id="newly-issued-key-box"></div>
+                    <div id="api-keys-list" style="display: flex; flex-direction: column; gap: 8px;">Authenticate as Admin to manage keys.</div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Enforced Security Posture</span></div>
+                            <div style="display: flex; gap: 6px;">
+                                <button class="btn-action" onclick="verifyAuditHashChain()">Verify Chain</button>
+                                <button class="btn-action" onclick="showNodeMetricsModal()">Metrics</button>
+                            </div>
+                        </div>
+                        <div id="security-posture-box" class="console-box">Loading...</div>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-header">
+                            <div class="panel-title"><span>Immutable Audit Trail</span></div>
+                            <span class="badge-count" id="audit-event-count">0</span>
+                        </div>
+                        <div id="security-audit-log" style="display: flex; flex-direction: column; gap: 6px; max-height: 280px; overflow-y: auto;">Authenticate as Auditor/Admin to inspect logs.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 10: PROOF-OF-EXPLOIT BOUNTY ESCROW -->
+        <div class="view-section hidden" id="view-bounty">
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Circuit 5 Proof-of-Exploit</span></div>
+                        <span class="badge-count">ESCROW</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Software / Kernel</label>
+                        <input type="text" id="bounty-target-sw" placeholder="e.g. openssl-3.0.7" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Private Exploit SHA-256 (64-char hex required)</label>
+                        <input type="text" id="bounty-sha256" placeholder="Genuine SHA-256 hex digest of exploit binary" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <div class="form-group">
+                            <label>CWE Class</label>
+                            <select id="bounty-vuln-type">
+                                <option value="1">CWE-122 Heap Overflow</option>
+                                <option value="2">CWE-416 Use-After-Free</option>
+                                <option value="3">CWE-787 OOB Write</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>CVSS Tier</label>
+                            <input type="number" id="bounty-severity" min="4" max="5" value="5">
+                        </div>
+                    </div>
+                    <button class="btn-action btn-accent" onclick="generatePoEProof()">Verify Exploit &amp; Release Escrow</button>
+                    <div class="console-box" id="bounty-console-result">[READY]</div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Zero-Leakage Escrow Terms</span></div>
+                        <span class="badge-count">BN128</span>
+                    </div>
+                    <div class="console-box">Escrow Protocol:   Groth16 Circuit 5
+Identity Guarantee: Merkle Membership Commitment
+Front-Run Guard:    Nullifier Escrow Lock
+Disclosed Payload:  0 Bytes (Verified Off-Chain)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 11: POST-QUANTUM CRYPTOGRAPHY (NIST FIPS 204) -->
+        <div class="view-section hidden" id="view-pqc">
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>NIST FIPS 204 ML-DSA-87</span></div>
+                        <span class="badge-count">CATEGORY 5</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Local Quantum Signer</label>
+                        <select id="pqc-org-select">
+                            <option value="ORG-LOCAL-NODE">Local Enterprise Vault (ML-DSA-87)</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn-action btn-accent" style="flex: 1;" onclick="signPQCAttestation()">Sign Threat Block</button>
+                        <button class="btn-action" style="flex: 1;" onclick="auditPQCPosture()">Inspect Parameters</button>
+                    </div>
+                    <div class="console-box" id="pqc-attestation-result">[READY]</div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Dual-Layer Quantum Attestations</span></div>
+                        <span class="badge-count" id="pqc-attest-count">0</span>
+                    </div>
+                    <div id="pqc-feed-container" style="display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto;">Loading...</div>
+                </div>
+
+                <div class="panel-card" style="grid-column: 1 / -1;">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Provisioned Lattice Keyring</span></div>
+                        <span class="badge-count">OPENSSL 3.5+</span>
+                    </div>
+                    <div id="pqc-keyring-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 12: THREAT GRAPH & MITRE MATRIX -->
+        <div class="view-section hidden" id="view-graph">
+            <div class="panel-card" style="margin-bottom: 14px;">
+                <div class="panel-header">
+                    <div class="panel-title"><span>Attack Topology Mesh</span></div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn-action" onclick="fetchThreatGraph()">Refresh</button>
+                        <button class="btn-action" onclick="resetGraphHighlight()">Reset</button>
+                    </div>
+                </div>
+
+                <div class="graph-metrics-hud">
+                    <div class="graph-stat-card">
+                        <span class="graph-stat-label">Nodes</span>
+                        <span id="val-graph-nodes" class="graph-stat-num">--</span>
+                    </div>
+                    <div class="graph-stat-card">
+                        <span class="graph-stat-label">Edges</span>
+                        <span id="val-graph-edges" class="graph-stat-num">--</span>
+                    </div>
+                    <div class="graph-stat-card">
+                        <span class="graph-stat-label">Linchpin</span>
+                        <span id="val-graph-linchpin" class="graph-stat-num" style="font-size: 11px;">--</span>
+                    </div>
+                </div>
+
+                <div style="position: relative; width: 100%; height: 260px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;">
+                    <canvas id="topology-canvas" width="1000" height="260" style="width: 100%; height: 100%; display: block;"></canvas>
+                    <div style="position: absolute; bottom: 8px; left: 12px; font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); display: flex; gap: 14px; flex-wrap: wrap;">
+                        <span><span style="color: #f9c04b;">●</span> Actor / Threat / Canary</span>
+                        <span><span style="color: #716182;">●</span> Technique / IOC</span>
+                        <span><span style="color: #fed574;">●</span> SOAR Defense</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-columns">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>Attack Path Tracer</span></div>
+                        <span class="badge-count">BFS</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <select id="path-start">
+                            <option value="TECH-T1078">TECH-T1078 (Valid Accounts)</option>
+                            <option value="ACTOR-APT29">ACTOR-APT29 (Cozy Bear)</option>
+                            <option value="ACTOR-LAZARUS">ACTOR-LAZARUS</option>
+                        </select>
+                        <select id="path-target">
+                            <option value="TECH-T1048">TECH-T1048 (Exfiltration)</option>
+                            <option value="TECH-T1486">TECH-T1486 (Ransomware)</option>
+                            <option value="TECH-T1071">TECH-T1071 (C2 Beaconing)</option>
+                        </select>
+                    </div>
+                    <button class="btn-action" onclick="findAttackPathUI()">Trace Attack Path</button>
+                    <div id="path-results-box" style="font-size: 11px; font-family: var(--font-mono); color: var(--gold);"></div>
+                    <div id="centrality-ranking-container" style="display: flex; flex-direction: column; gap: 6px;">Loading...</div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title"><span>MITRE ATT&amp;CK v15 Heatmap</span></div>
+                        <span class="badge-count">LIVE</span>
+                    </div>
+                    <div id="mitre-matrix-container" style="display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto;">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Native Top-Layer Modal Dialog -->
+    <dialog class="modal-dialog" id="inspect-modal" closedby="any" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h1 id="modal-title" style="color: var(--text-main); font-size: 14px; font-family: var(--font-heading);">Modal</h1>
+                <button type="button" class="modal-close" aria-label="Close modal" onclick="closeModal()">✕</button>
+            </div>
+            <div id="modal-content"></div>
+        </div>
+    </dialog>
+
+    <!-- Floating Toast Container -->
+    <div id="cyber-toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none;"></div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        let csrfToken = null;
+        let currentIdentity = null;
+        let allLoadedThreats = [];
+        let currentSeverityFilter = 'all';
+        let sseSource = null;
+
+        function startRealtimeStream() {
+            stopRealtimeStream();
+            if (!currentIdentity || typeof EventSource === 'undefined') return;
+            const sseStatusEl = document.getElementById('telemetry-sse');
+            sseSource = new EventSource(`${API_BASE}/api/events`, { withCredentials: true });
+            sseSource.addEventListener('CONNECTED', () => {
+                if (sseStatusEl) sseStatusEl.textContent = 'LIVE SSE';
+            });
+            ['THREAT_COMMITTED', 'P2P_THREAT_SYNCED', 'DECEPTION_TRIPPED', 'SOAR_EXECUTED', 'CONSORTIUM_ENROLLED', 'IOC_REGISTERED'].forEach(evName => {
+                sseSource.addEventListener(evName, () => {
+                    fetchStatus();
+                    fetchThreats();
+                    fetchSOAR();
+                    if (evName === 'DECEPTION_TRIPPED') fetchDeception();
+                    if (evName === 'CONSORTIUM_ENROLLED') fetchConsortiumAndReputation();
+                });
+            });
+            sseSource.onerror = () => {
+                if (sseStatusEl) sseStatusEl.textContent = 'Reconnecting';
+            };
+        }
+
+        function stopRealtimeStream() {
+            if (sseSource) {
+                try { sseSource.close(); } catch {}
+                sseSource = null;
+            }
+            const sseStatusEl = document.getElementById('telemetry-sse');
+            if (sseStatusEl) sseStatusEl.textContent = 'SSE Standby';
+        }
+
+        const modalEl = document.getElementById('inspect-modal');
+        if (modalEl && !('closedBy' in HTMLDialogElement.prototype)) {
+            modalEl.addEventListener('click', (event) => {
+                if (event.target !== modalEl) return;
+                const rect = modalEl.getBoundingClientRect();
+                const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+                if (!inside) modalEl.close();
+            });
+        }
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+            return String(text || '').replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('cyber-toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'cyber-toast';
+            toast.innerHTML = `<strong style="color: var(--gold);">${type === 'error' ? '!' : '✓'}</strong><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        // Unified Authenticated API Fetch Helper
+        async function apiFetch(url, options = {}) {
+            const { silent401 = false, ...fetchOptions } = options;
+            const method = (fetchOptions.method || 'GET').toUpperCase();
+            const headers = { ...(fetchOptions.headers || {}) };
+            if (fetchOptions.body && !headers['Content-Type']) {
+                headers['Content-Type'] = 'application/json';
+            }
+            if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && csrfToken) {
+                headers['x-csrf-token'] = csrfToken;
+            }
+            const res = await fetch(url, { ...fetchOptions, method, headers, credentials: 'same-origin' });
+            if (res.status === 401) {
+                if (!silent401) openAuthModal();
+                throw new Error('Authentication required. Please sign in with your Enterprise API Key.');
+            }
+            return res;
+        }
+
+        function resetLockedTelemetryUI() {
+            stopRealtimeStream();
+            allLoadedThreats = [];
+            document.getElementById('val-threats').textContent = '--';
+            document.getElementById('val-members').textContent = '--';
+            document.getElementById('telemetry-root').textContent = 'Auth Required';
+            document.getElementById('badge-stream-count').textContent = 'Locked';
+            document.getElementById('threat-list-container').innerHTML =
+                '<div style="text-align:center;color:var(--text-muted);padding:30px;">Authenticate with your Enterprise API Key to inspect consortium threat telemetry.<br><button class="btn-action btn-accent" style="margin-top:10px;" onclick="openAuthModal()">Sign In</button></div>';
+            document.getElementById('console-output').textContent = '[LOCKED] Sign in required.';
+            const issuedKeyBox = document.getElementById('newly-issued-key-box');
+            if (issuedKeyBox) {
+                issuedKeyBox.classList.add('hidden');
+                issuedKeyBox.textContent = '';
+            }
+            const keysList = document.getElementById('api-keys-list');
+            if (keysList) keysList.textContent = 'Authenticate as Admin to manage keys.';
+            const auditLog = document.getElementById('security-audit-log');
+            if (auditLog) auditLog.textContent = 'Authenticate as Auditor/Admin to inspect logs.';
+            const postureBox = document.getElementById('security-posture-box');
+            if (postureBox) postureBox.textContent = 'Auditor / Admin authentication required.';
+            document.getElementById('val-soar-actions').textContent = '--';
+            document.getElementById('tab-soar-count').textContent = '0';
+            document.getElementById('soar-audit-container').textContent = 'Authenticate to view SOAR audit trail.';
+            document.getElementById('val-canaries-count').textContent = '--';
+            document.getElementById('canary-traps-list').innerHTML = '';
+            document.getElementById('select-trip-canary').innerHTML = '';
+            document.getElementById('canary-audit-list').textContent = 'Locked';
+            document.getElementById('badge-network-count').textContent = '--';
+            document.getElementById('val-network-count').textContent = '--';
+            document.getElementById('network-list-container').textContent = 'Authenticate to inspect network telemetry.';
+            document.getElementById('ai-overview-container').textContent = 'Authenticate to inspect threat attribution.';
+            document.getElementById('hsm-enclave-id').textContent = 'Locked';
+            document.getElementById('hsm-fingerprint').textContent = '--';
+            document.getElementById('hsm-slots').textContent = '--';
+            document.getElementById('governance-proposals-container').textContent = 'Authenticate to inspect governance proposals.';
+            const repBox = document.getElementById('consortium-rep-container');
+            if (repBox) repBox.textContent = 'Authenticate to inspect consortium reputation.';
+            const vaultBox = document.getElementById('storage-vault-list');
+            if (vaultBox) vaultBox.textContent = 'Authenticate to inspect encrypted vault.';
+            document.getElementById('pqc-keyring-container').innerHTML = '';
+            document.getElementById('pqc-attest-count').textContent = '--';
+            document.getElementById('pqc-feed-container').textContent = 'Authenticate to inspect PQC attestations.';
+            document.getElementById('val-graph-nodes').textContent = '--';
+            document.getElementById('val-graph-edges').textContent = '--';
+            document.getElementById('val-graph-linchpin').textContent = 'Locked';
+            document.getElementById('centrality-ranking-container').innerHTML = '';
+            document.getElementById('mitre-matrix-container').textContent = 'Authenticate to view MITRE v15 heatmap.';
+        }
+
+        async function loadAllAuthenticatedTelemetry() {
+            if (!currentIdentity) return;
+            startRealtimeStream();
+            await Promise.allSettled([
+                fetchStatus(),
+                fetchThreats(),
+                fetchSOAR(),
+                fetchDeception(),
+                fetchNetworkHistory()
+            ]);
+            const activeTab = document.querySelector('.nav-tab.active')?.id?.replace('tab-', '');
+            if (activeTab === 'ai') fetchAIOverview();
+            if (activeTab === 'governance') { fetchGovernance(); fetchHSMStatus(); fetchConsortiumAndReputation(); fetchStorageVault(); }
+            if (activeTab === 'security') fetchSecurityCenter();
+            if (activeTab === 'pqc') { fetchPQCKeyring(); fetchPQCAttestations(); }
+            if (activeTab === 'graph') { fetchThreatGraph(); fetchMitreMatrix(); }
+        }
+
+        // Authentication Logic
+        async function checkAuthState() {
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/me`, { credentials: 'same-origin' });
+                const data = await res.json();
+                const dot = document.getElementById('header-auth-dot');
+                const label = document.getElementById('header-auth-label');
+                if (data.authenticated) {
+                    currentIdentity = data.identity;
+                    if (data.csrfToken) csrfToken = data.csrfToken;
+                    dot.classList.add('authenticated');
+                    label.textContent = `${data.identity.role} · Org #${data.identity.orgId}`;
+                    return true;
+                } else {
+                    currentIdentity = null;
+                    csrfToken = null;
+                    dot.classList.remove('authenticated');
+                    label.textContent = 'Sign In Required';
+                    resetLockedTelemetryUI();
+                    return false;
+                }
+            } catch (e) {
+                console.error(e);
+                return false;
+            }
+        }
+
+        function openAuthModal() {
+            const modal = document.getElementById('inspect-modal');
+            document.getElementById('modal-title').textContent = 'Enterprise SOC Session Authentication';
+            document.getElementById('modal-content').innerHTML = `
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    ${currentIdentity ? `
+                        <div class="console-box">Active Session: ${escapeHtml(currentIdentity.name)} (${escapeHtml(currentIdentity.role)})</div>
+                        <button type="button" class="btn-outline-pill" onclick="logoutSession()">Terminate Session</button>
+                    ` : ''}
+                    <form onsubmit="event.preventDefault(); submitLogin();" style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="form-group">
+                            <label>Enterprise Scoped API Key</label>
+                            <input type="password" id="auth-api-key-input" autofocus placeholder="nexus_admin_... (see local node data/bootstrap_admin_key.txt)">
+                        </div>
+                        <button type="submit" class="btn-submit">Authenticate Session</button>
+                    </form>
+                    <div id="auth-error-msg" style="color: var(--gold); font-family: var(--font-mono); font-size: 11px;"></div>
+                </div>
+            `;
+            if (!modal.open) modal.showModal();
+        }
+
+        async function submitLogin() {
+            const apiKey = document.getElementById('auth-api-key-input').value.trim();
+            const errEl = document.getElementById('auth-error-msg');
+            if (!apiKey) {
+                errEl.textContent = 'API Key is required.';
+                return;
+            }
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ apiKey })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    errEl.textContent = data.error || 'Authentication failed';
+                    return;
+                }
+                csrfToken = data.csrfToken;
+                currentIdentity = data.identity;
+                await checkAuthState();
+                closeModal();
+                showToast(`Authenticated as ${data.identity.role}`);
+                await loadAllAuthenticatedTelemetry();
+            } catch (e) {
+                errEl.textContent = e.message;
+            }
+        }
+
+        async function logoutSession() {
+            await fetch(`${API_BASE}/api/auth/logout`, { method: 'POST', credentials: 'same-origin' });
+            csrfToken = null;
+            currentIdentity = null;
+            await checkAuthState();
+            closeModal();
+            showToast('Session terminated');
+        }
+
+        function switchTab(tabId) {
+            if (!document.getElementById(`view-${tabId}`)) return;
+            if (tabId !== 'graph' && animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.view-section').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            if (tabId === 'soar') fetchSOAR();
+            if (tabId === 'ai') fetchAIOverview();
+            if (tabId === 'deception') fetchDeception();
+            if (tabId === 'network') fetchNetworkHistory();
+            if (tabId === 'governance') { fetchGovernance(); fetchHSMStatus(); fetchConsortiumAndReputation(); fetchStorageVault(); }
+            if (tabId === 'security') fetchSecurityCenter();
+            if (tabId === 'pqc') { fetchPQCKeyring(); fetchPQCAttestations(); }
+            if (tabId === 'graph') { fetchThreatGraph(); fetchMitreMatrix(); }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('inspect-modal');
+            if (modal && modal.open) modal.close();
+        }
+
+        async function fetchStatus() {
+            try {
+                const res = await fetch(`${API_BASE}/api/status`, { credentials: 'same-origin' });
+                const data = await res.json();
+                document.getElementById('telemetry-integrity').textContent = data.ledgerIntegrity?.valid ? 'HASH-CHAIN VALID' : 'TAMPER ALERT';
+                if (data.authRequired) {
+                    if (currentIdentity) {
+                        await checkAuthState();
+                    } else {
+                        document.getElementById('val-threats').textContent = '--';
+                        document.getElementById('val-members').textContent = '--';
+                        document.getElementById('telemetry-root').textContent = 'Auth Required';
+                    }
+                    return;
+                }
+                document.getElementById('val-threats').textContent = data.totalVerifiedThreats ?? '--';
+                document.getElementById('val-members').textContent = data.consortiumMembersEnrolled ?? '--';
+                const rootStr = data.consortiumRoot || '';
+                document.getElementById('telemetry-root').textContent = rootStr ? (rootStr.slice(0, 10) + '...' + rootStr.slice(-6)) : 'N/A';
+            } catch (e) { console.error(e); }
+        }
+
+        async function fetchThreats() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/threats`, { silent401: true });
+                const data = await res.json();
+                allLoadedThreats = data.threats || [];
+                renderFilteredThreats();
+            } catch (e) { console.error(e); }
+        }
+
+        function setSeverityFilter(sev) {
+            currentSeverityFilter = sev;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.dataset.sev === sev));
+            renderFilteredThreats();
+        }
+
+        function renderFilteredThreats() {
+            const container = document.getElementById('threat-list-container');
+            const searchVal = (document.getElementById('threat-search-input')?.value || '').toLowerCase().trim();
+            const filtered = allLoadedThreats.filter(t => {
+                const matchesSev = (currentSeverityFilter === 'all') || (String(t.severity) === String(currentSeverityFilter));
+                const attackName = (t.metadata?.attackName || t.metadata?.technique || '').toLowerCase();
+                const tactic = (t.tacticName || '').toLowerCase();
+                const id = (t.id || '').toLowerCase();
+                return matchesSev && (!searchVal || attackName.includes(searchVal) || tactic.includes(searchVal) || id.includes(searchVal));
+            });
+
+            document.getElementById('badge-stream-count').textContent = `${filtered.length} / ${allLoadedThreats.length}`;
+            if (filtered.length === 0) {
+                container.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:30px;">No verified threats matched.</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(t => {
+                const sevClass = `sev-${t.severity}`;
+                const attackName = t.metadata?.attackName || t.metadata?.technique || 'Verified Threat';
+                const nullifierTrunc = t.nullifier ? `${t.nullifier.substring(0, 16)}...` : 'N/A';
+                const blockHashTrunc = t.blockHash ? `${t.blockHash.substring(0, 14)}...` : 'N/A';
+                return `
+                    <div class="threat-item">
+                        <div class="threat-item-top">
+                            <span class="threat-id">${escapeHtml(t.id)}</span>
+                            <div style="display:flex;gap:6px;align-items:center;">
+                                <span class="severity-badge ${sevClass}">SEV-${t.severity} · ${escapeHtml(t.tacticName)}</span>
+                                <span class="tag-pill">VERIFIED</span>
+                            </div>
+                        </div>
+                        <div class="threat-name">${escapeHtml(attackName)}</div>
+                        <div class="threat-meta">
+                            <span>Nullifier: <code>${escapeHtml(nullifierTrunc)}</code></span>
+                            <span>Block: <code>${escapeHtml(blockHashTrunc)}</code></span>
+                            <span>${t.verificationLatencyMs || 25}ms</span>
+                        </div>
+                        <div class="threat-actions">
+                            <button class="btn-action btn-accent" onclick="showAIModal('${escapeHtml(t.id)}')">Attribution</button>
+                            <button class="btn-action" onclick="showSOARModal('${escapeHtml(t.id)}')">SOAR</button>
+                            <button class="btn-action" onclick="showProofDetails('${escapeHtml(t.id)}')">ZK Calldata</button>
+                            <button class="btn-action" onclick="showRuleExportModal('${escapeHtml(t.id)}', 'sigma')">Sigma</button>
+                            <button class="btn-action" onclick="showRuleExportModal('${escapeHtml(t.id)}', 'suricata')">Suricata</button>
+                            <button class="btn-action" onclick="showRuleExportModal('${escapeHtml(t.id)}', 'chronicle')">YARA-L</button>
+                            <button class="btn-action" onclick="showRuleExportModal('${escapeHtml(t.id)}', 'splunk')">Splunk</button>
+                            <button class="btn-action" onclick="showRuleExportModal('${escapeHtml(t.id)}', 'sentinel')">KQL</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleLocalThreatMint(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-broadcast');
+            const out = document.getElementById('console-output');
+            btn.disabled = true;
+            out.textContent = '[PROVER] Hashing indicator and synthesizing Groth16 BN128 witness...';
+            try {
+                const res = await apiFetch(`${API_BASE}/api/threats/mint-local`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        threatIndicator: document.getElementById('threat-indicator').value,
+                        attackDescription: document.getElementById('threat-desc').value,
+                        tactic: document.getElementById('tactic-select').value,
+                        severity: document.getElementById('severity-select').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                out.textContent = `[✓] PROOF COMMITTED: ${data.entryId}\nProver: ${data.proofTimeMs}ms | Verify: ${data.verificationTimeMs}ms\nBlock: ${data.blockHash.slice(0, 28)}...\nSOAR Playbook: ${data.soarExecutionId}`;
+                showToast(`Committed ${data.entryId} to ledger`);
+                fetchThreats();
+                fetchStatus();
+                fetchSOAR();
+            } catch (err) {
+                out.textContent = `[!] ${err.message}`;
+                showToast(err.message, 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function openExternalProofModal() {
+            document.getElementById('modal-title').textContent = 'Submit External Consortium Groth16 Proof';
+            document.getElementById('modal-content').innerHTML = `
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <textarea id="ext-proof-json" rows="9" placeholder='{"proof":{...},"publicSignals":[...],"metadata":{"attackName":"..."}}'></textarea>
+                    <button class="btn-submit" onclick="submitExternalProof()">Verify &amp; Commit External Proof</button>
+                    <div id="ext-proof-status" class="console-box">[READY]</div>
+                </div>
+            `;
+            const modal = document.getElementById('inspect-modal');
+            if (!modal.open) modal.showModal();
+        }
+
+        async function submitExternalProof() {
+            const box = document.getElementById('ext-proof-status');
+            try {
+                const payload = JSON.parse(document.getElementById('ext-proof-json').value);
+                const res = await apiFetch(`${API_BASE}/api/threats/submit`, { method: 'POST', body: JSON.stringify(payload) });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                box.textContent = `[✓] Verified in ${data.verificationTimeMs}ms -> ${data.entryId}`;
+                fetchThreats();
+                fetchStatus();
+                fetchSOAR();
+                showToast('External Groth16 proof verified!');
+            } catch (e) {
+                box.textContent = `[!] ${e.message}`;
+            }
+        }
+
+        async function runBlindQuery() {
+            const hashToQuery = document.getElementById('ioc-query-input').value.trim();
+            const resBox = document.getElementById('blind-result');
+            if (!hashToQuery) return;
+            resBox.textContent = 'Running PSI Blind Proof...';
+            try {
+                const res = await apiFetch(`${API_BASE}/api/ioc/blind-query`, {
+                    method: 'POST',
+                    body: JSON.stringify({ hashToQuery })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                resBox.innerHTML = data.matched
+                    ? `<span style="color:var(--gold);">MATCH VERIFIED (${data.verificationTimeMs}ms) · Attestation: ${data.attestationHash.slice(0, 16)}...</span>`
+                    : `<span style="color:var(--purple-bright);">NO MATCH in threat cluster.</span>`;
+            } catch (err) {
+                resBox.textContent = err.message;
+            }
+        }
+
+        async function registerIOC() {
+            const rawIndicator = document.getElementById('ioc-query-input').value.trim();
+            const resBox = document.getElementById('blind-result');
+            if (!rawIndicator) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/ioc/register`, {
+                    method: 'POST',
+                    body: JSON.stringify({ rawIndicator })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                resBox.innerHTML = `<span style="color:var(--gold);">REGISTERED IOC · Cluster Size: ${data.totalClusterSize} · Root: ${data.newRoot.slice(0, 14)}...</span>`;
+                showToast('IOC added to Merkle cluster');
+            } catch (err) {
+                resBox.textContent = err.message;
+            }
+        }
+
+        async function checkInComplianceHost() {
+            const cveId = document.getElementById('compliance-cve').value.trim();
+            const hostId = document.getElementById('compliance-host-id').value.trim();
+            const resBox = document.getElementById('compliance-result');
+            if (!cveId || !hostId) {
+                resBox.textContent = 'Enter both CVE Target and Host ID to check in.';
+                return;
+            }
+            try {
+                const res = await apiFetch(`${API_BASE}/api/compliance/checkin`, {
+                    method: 'POST',
+                    body: JSON.stringify({ cveId, hostId })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                document.getElementById('compliance-host-id').value = '';
+                resBox.innerHTML = `<span style="color:var(--gold);">Host checked in: ${data.checkedInHostsForCve}/4 hosts ready for ${escapeHtml(cveId)}.</span>`;
+            } catch (err) {
+                resBox.textContent = err.message;
+            }
+        }
+
+        async function runComplianceAudit() {
+            const cveId = document.getElementById('compliance-cve').value;
+            const auditorNonce = document.getElementById('compliance-nonce').value;
+            const resBox = document.getElementById('compliance-result');
+            resBox.textContent = 'Generating Circuit 3 compliance witness...';
+            try {
+                const res = await apiFetch(`${API_BASE}/api/compliance/prove`, {
+                    method: 'POST',
+                    body: JSON.stringify({ cveId, auditorNonce })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                resBox.innerHTML = `<span style="color:var(--gold);">COMPLIANT (${data.hostsAudited} hosts · ${data.verificationTimeMs}ms · Source: ${data.telemetrySource})</span>`;
+            } catch (err) {
+                resBox.textContent = err.message;
+            }
+        }
+
+        async function showRuleExportModal(threatId, kind) {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/threats/${encodeURIComponent(threatId)}/${encodeURIComponent(kind)}`);
+                const text = await res.text();
+                if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
+                document.getElementById('modal-title').textContent = `${kind.toUpperCase()} Detection Rule — ${threatId}`;
+                const box = document.createElement('div');
+                box.className = 'console-box';
+                box.textContent = text;
+                const mc = document.getElementById('modal-content');
+                mc.innerHTML = '';
+                mc.appendChild(box);
+                const modal = document.getElementById('inspect-modal');
+                if (!modal.open) modal.showModal();
+            } catch (e) {
+                showToast(e.message, 'error');
+            }
+        }
+
+        function showProofDetails(threatId) {
+            const threat = allLoadedThreats.find(t => t.id === threatId);
+            if (!threat) return;
+            document.getElementById('modal-title').textContent = `ZK Proof Calldata — ${threat.id}`;
+            document.getElementById('modal-content').innerHTML = `
+                <div class="console-box">pi_a: ${escapeHtml(JSON.stringify(threat.proof?.pi_a))}\npi_b: ${escapeHtml(JSON.stringify(threat.proof?.pi_b))}\npi_c: ${escapeHtml(JSON.stringify(threat.proof?.pi_c))}</div>
+                <div class="console-box">Nullifier: ${escapeHtml(threat.nullifier)}\nRoot: ${escapeHtml(threat.consortiumRoot)}</div>
+            `;
+            const modal = document.getElementById('inspect-modal');
+            if (!modal.open) modal.showModal();
+        }
+
+        async function fetchSOAR() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/soar/audit`, { silent401: true });
+                const data = await res.json();
+                document.getElementById('val-soar-actions').textContent = data.totalExecutions * 4;
+                document.getElementById('tab-soar-count').textContent = data.totalExecutions;
+                const container = document.getElementById('soar-audit-container');
+                container.innerHTML = data.auditLog.length === 0 ? 'No executions logged.' : data.auditLog.map(rec => `
+                    <div class="threat-item">
+                        <div class="threat-item-top">
+                            <span class="threat-id">${escapeHtml(rec.executionId)}</span>
+                            <span class="tag-pill">${escapeHtml(rec.executionLatencyMs)}ms · ${escapeHtml(rec.status)}</span>
+                        </div>
+                        <div class="soar-grid">
+                            ${rec.actions.map(act => `
+                                <div class="soar-card">
+                                    <div class="soar-card-header">
+                                        <span class="soar-subsystem-tag ${String(act.subsystem).includes('EDR') ? 'subsystem-purple' : 'subsystem-gold'}">${escapeHtml(act.subsystem)}</span>
+                                    </div>
+                                    <div style="font-size:12px;font-weight:600;">${escapeHtml(act.target)}</div>
+                                    ${act.rule ? `<div class="console-box" style="font-size:10px;padding:6px;">${escapeHtml(act.rule)}</div>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function showSOARModal(threatId) {
+            try {
+                document.getElementById('modal-title').textContent = `SOAR Actions — ${threatId}`;
+                const res = await apiFetch(`${API_BASE}/api/soar/audit`);
+                const data = await res.json();
+                const match = data.auditLog.find(a => a.threatId === threatId);
+                document.getElementById('modal-content').innerHTML = match
+                    ? `<div class="soar-grid">${match.actions.map(a => `<div class="soar-card"><strong style="color:var(--gold);">${escapeHtml(a.subsystem)}</strong><div>${escapeHtml(a.target)}</div></div>`).join('')}</div>`
+                    : 'No SOAR record for this threat.';
+                const modal = document.getElementById('inspect-modal');
+                if (!modal.open) modal.showModal();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function fetchAIOverview() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/threats/ai/overview`, { silent401: true });
+                const data = await res.json();
+                const analyses = data.analyses || [];
+                document.getElementById('ai-overview-container').innerHTML = analyses.length === 0
+                    ? '<div style="text-align:center;color:var(--text-muted);padding:24px;">No threat analyses recorded yet.</div>'
+                    : analyses.map(item => `
+                    <div class="threat-item">
+                        <div class="threat-item-top">
+                            <span class="threat-id">${item.threatId} · ${escapeHtml(item.tacticName)}</span>
+                            <span class="tag-pill">${escapeHtml(item.attribution.primaryAttribution)} (${Math.round(item.attribution.confidence * 100)}%)</span>
+                        </div>
+                        <div style="font-size:12px;color:var(--text-muted);line-height:1.5;">${escapeHtml(item.executiveBrief)}</div>
+                        ${item.killChainPrediction.predictedNextStages.map(s => `
+                            <div style="font-size:11px;font-family:var(--font-mono);margin-top:4px;">
+                                <div style="display:flex;justify-content:space-between;"><span>${escapeHtml(s.name)}</span><span style="color:var(--gold);">${Math.round(s.probability * 100)}%</span></div>
+                                <div class="prob-bar-container"><div class="prob-bar-fill" style="width:${Math.round(s.probability * 100)}%;"></div></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function showAIModal(threatId) {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/threats/${encodeURIComponent(threatId)}/ai-analysis`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Failed loading AI attribution');
+                document.getElementById('modal-title').textContent = `Attribution — ${threatId}`;
+                document.getElementById('modal-content').innerHTML = `
+                    <div class="console-box">${escapeHtml(data.executiveBrief)}</div>
+                    ${data.attribution.allRankedActors.map(a => `
+                        <div class="threat-item"><div class="threat-item-top"><strong>${escapeHtml(a.actorName)}</strong><span style="color:var(--gold);">${Math.round(a.confidenceScore * 100)}%</span></div></div>
+                    `).join('')}
+                `;
+                const modal = document.getElementById('inspect-modal');
+                if (!modal.open) modal.showModal();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function fetchDeception() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/deception/canaries`, { silent401: true });
+                const data = await res.json();
+                document.getElementById('val-canaries-count').textContent = data.totalCanaries;
+                document.getElementById('canary-traps-list').innerHTML = data.canaries.map(c => `
+                    <div class="threat-item">
+                        <div class="threat-item-top"><span class="threat-id">${escapeHtml(c.id)}</span><span class="tag-pill">ARMED</span></div>
+                        <div style="font-size:12px;font-weight:600;">${escapeHtml(c.trapTypeName)}</div>
+                        <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(c.description)}</div>
+                    </div>
+                `).join('');
+                document.getElementById('select-trip-canary').innerHTML = data.canaries.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.id)} — ${escapeHtml(c.trapTypeName)}</option>`).join('');
+
+                const auditRes = await apiFetch(`${API_BASE}/api/deception/audit`, { silent401: true });
+                const auditData = await auditRes.json();
+                document.getElementById('canary-audit-list').innerHTML = auditData.triggers.length === 0 ? 'None' : auditData.triggers.map(t => `
+                    <div class="console-box">${escapeHtml(t.triggerId)} | ${escapeHtml(t.canaryId)} | Verified ${t.verifyTimeMs}ms</div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function registerCanary() {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/deception/register`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        trapName: document.getElementById('new-canary-name').value,
+                        trapType: document.getElementById('new-canary-type').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                showToast(`Armed canary ${data.canary.id}`);
+                fetchDeception();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function triggerCanaryAlert() {
+            const out = document.getElementById('deception-result');
+            out.textContent = 'Validating Circuit 4 deception proof...';
+            try {
+                const res = await apiFetch(`${API_BASE}/api/deception/trip`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        canaryId: document.getElementById('select-trip-canary').value,
+                        adversaryIp: document.getElementById('trip-adv-ip').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                out.textContent = `[✓] Alert ${data.alert.triggerId} verified in ${data.alert.verifyTimeMs}ms -> SOAR ${data.soarExecutionId}`;
+                fetchDeception();
+                fetchSOAR();
+                fetchStatus();
+            } catch (e) { out.textContent = `[!] ${e.message}`; }
+        }
+
+        async function fetchLiveSTIX() {
+            const out = document.getElementById('taxii-live-preview');
+            try {
+                const res = await apiFetch(`${API_BASE}/taxii2/api1/collections/91a48c94-1a22-4876-b51c-42a1b947a111/objects/`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.description || data.error || `HTTP ${res.status}`);
+                out.textContent = JSON.stringify(data, null, 2);
+            } catch (e) { out.textContent = `[!] ${e.message}`; }
+        }
+
+        async function ingestRealSTIX() {
+            const out = document.getElementById('stix-ingest-result');
+            try {
+                const bundle = JSON.parse(document.getElementById('stix-json-input').value);
+                const res = await apiFetch(`${API_BASE}/api/stix/ingest`, { method: 'POST', body: JSON.stringify(bundle) });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                out.textContent = JSON.stringify(data, null, 2);
+                showToast(`Parsed ${data.extractedThreatsCount} STIX indicators`);
+            } catch (e) { out.textContent = `[!] ${e.message}`; }
+        }
+
+        async function fetchNetworkHistory() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/network/history`, { silent401: true });
+                const data = await res.json();
+                document.getElementById('badge-network-count').textContent = data.totalDetections;
+                document.getElementById('val-network-count').textContent = data.totalDetections;
+                document.getElementById('network-list-container').innerHTML = data.intrusions.length === 0 ? 'No anomalies logged.' : data.intrusions.map(f => `
+                    <div class="threat-item">
+                        <div class="threat-item-top"><span class="threat-id">${escapeHtml(f.flowId)}</span><span class="tag-pill">SEV ${f.severity}/5</span></div>
+                        <div class="threat-name">${escapeHtml(f.technique)}</div>
+                        <div class="threat-meta"><span>Dst: ${escapeHtml(f.dstIp)}</span><span>${f.protocol}</span><span>${f.verifyTimeMs}ms</span></div>
+                    </div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function runFlowInspection() {
+            const out = document.getElementById('network-analysis-result');
+            out.textContent = 'Analyzing packet flow...';
+            try {
+                const intervals = document.getElementById('net-packet-intervals').value.split(',').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n) && n > 0);
+                const res = await apiFetch(`${API_BASE}/api/network/inspect`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        srcIp: document.getElementById('net-src-ip').value,
+                        dstIp: document.getElementById('net-dst-ip').value,
+                        protocol: document.getElementById('net-protocol').value,
+                        dnsQuery: document.getElementById('net-dns-query').value,
+                        packetIntervals: intervals
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                out.textContent = data.isMalicious ? `[!] MALICIOUS: ${data.alert.technique}\nSOAR: ${data.soarExecutionId}` : '[✓] Benign traffic flow.';
+                fetchNetworkHistory();
+                fetchThreats();
+                fetchSOAR();
+            } catch (e) { out.textContent = `[!] ${e.message}`; }
+        }
+
+        // REAL BINARY FILE UPLOAD & DRAG-DROP
+        const dropzone = document.getElementById('binary-dropzone');
+        if (dropzone) {
+            dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+            dropzone.addEventListener('drop', e => {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+                if (e.dataTransfer.files[0]) processUploadedBinary(e.dataTransfer.files[0]);
+            });
+        }
+
+        function handleBinaryFileInput(event) {
+            if (event.target.files[0]) processUploadedBinary(event.target.files[0]);
+            event.target.value = '';
+        }
+
+        function processUploadedBinary(file) {
+            const consoleBox = document.getElementById('binary-console-result');
+            const container = document.getElementById('binary-telemetry-container');
+            const badge = document.getElementById('binary-format-badge');
+            if (file.size > 10 * 1024 * 1024) {
+                consoleBox.textContent = `[!] File exceeds 10MB upload limit (${file.size} bytes).`;
+                showToast('File exceeds 10MB analysis limit', 'error');
+                return;
+            }
+            consoleBox.textContent = `[+] Reading ${file.name} (${file.size} bytes)...`;
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    const bytes = new Uint8Array(reader.result);
+                    let bin = '';
+                    const chunk = 0x8000;
+                    for (let i = 0; i < bytes.length; i += chunk) {
+                        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+                    }
+                    const fileBase64 = btoa(bin);
+                    const res = await apiFetch(`${API_BASE}/api/binary/upload`, {
+                        method: 'POST',
+                        body: JSON.stringify({ filename: file.name, fileBase64 })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error);
+
+                    const a = data.analysis;
+                    badge.textContent = a.format;
+                    const entropyPct = Math.min(100, Math.round((a.entropy / 8) * 100));
+                    const structLine = a.structuralMetadata
+                        ? `\nHeader:    ${escapeHtml(a.structuralMetadata.type)} | Machine: ${escapeHtml(a.structuralMetadata.machineHex)} | Sections: ${escapeHtml(a.structuralMetadata.sectionCount ?? a.structuralMetadata.sectionHeaderCount ?? 0)}${a.structuralMetadata.importedDlls?.length ? ` | DLLs: ${a.structuralMetadata.importedDlls.map(d => escapeHtml(d)).join(', ')}` : ''}`
+                        : '';
+
+                    container.innerHTML = `
+                        <div class="console-box">
+Format:    ${escapeHtml(a.format)} (${a.sizeBytes} bytes)
+Risk:      ${escapeHtml(a.riskLevel)} · ${escapeHtml(a.crypterDetected)}
+SHA-256:   ${escapeHtml(a.sha256)}
+Imphash:   ${escapeHtml(a.imphash)}
+Poseidon:  ${escapeHtml(a.binaryFingerprint)}
+APIs:      ${(a.detectedAPIs || []).map(x => escapeHtml(x)).join(', ') || 'None'}${structLine}
+                        </div>
+                        <div style="margin-top:8px;">
+                            <div style="font-size:11px;font-family:var(--font-mono);margin-bottom:4px;">Entropy: ${a.entropy} / 8.0</div>
+                            <div class="prob-bar-container"><div class="prob-bar-fill" style="width:${entropyPct}%;"></div></div>
+                        </div>
+                    `;
+                    consoleBox.textContent = `[✓] Analyzed ${a.fileName} — Risk: ${a.riskLevel}`;
+                } catch (e) {
+                    consoleBox.textContent = `[!] ${e.message}`;
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // HSM & MPC Governance (Real Shares)
+        async function fetchHSMStatus() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/hsm/status`, { silent401: true });
+                const data = await res.json();
+                document.getElementById('hsm-enclave-id').textContent = data.status.enclaveId;
+                document.getElementById('hsm-fingerprint').textContent = data.status.hardwareFingerprint.slice(0, 24) + '...';
+                document.getElementById('hsm-slots').textContent = `${data.status.provisionedSlots} Keyrings`;
+            } catch (e) { console.error(e); }
+        }
+
+        async function issueHSMSeal() {
+            const statusEl = document.getElementById('hsm-seal-status');
+            try {
+                const res = await apiFetch(`${API_BASE}/api/hsm/seal`, {
+                    method: 'POST',
+                    body: JSON.stringify({ entryId: 'PROD-SEAL-' + Date.now(), publicSignals: ['101', '5', '99887766'] })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                statusEl.textContent = `Verified ECDSA Seal: ${data.seal.signature.slice(0, 24)}...`;
+            } catch (e) { statusEl.textContent = e.message; }
+        }
+
+        async function fetchGovernance() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/governance/proposals`, { silent401: true });
+                const data = await res.json();
+                const container = document.getElementById('governance-proposals-container');
+                container.innerHTML = data.proposals.length === 0 ? 'No active governance proposals.' : data.proposals.map(p => `
+                    <div class="threat-item">
+                        <div class="threat-item-top">
+                            <span class="threat-id">${escapeHtml(p.proposalId)} · ${escapeHtml(p.title)}</span>
+                            <span class="tag-pill">${escapeHtml(p.status)} (${p.votesCollected.length}/${p.thresholdRequired})</span>
+                        </div>
+                        <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">${escapeHtml(p.action)} · ${escapeHtml(p.proposerOrgId)}</div>
+                        ${p.status !== 'PASSED_AND_EXECUTED' ? `
+                            <div style="display:flex;gap:6px;margin-top:4px;">
+                                <input type="text" id="share-input-${escapeHtml(p.proposalId)}" placeholder='{"x":1,"share":"..."} (Shamir Share JSON)' style="flex:1;">
+                                <button class="btn-action" onclick="castRealMPCVote('${escapeHtml(p.proposalId)}')">Cast Vote</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function submitProposal() {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/governance/propose`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        title: document.getElementById('prop-title').value,
+                        action: document.getElementById('prop-action').value,
+                        targetPayload: { epoch: Date.now() }
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                fetchGovernance();
+                showToast('Governance proposal created');
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function castRealMPCVote(proposalId) {
+            try {
+                const shareRaw = document.getElementById(`share-input-${proposalId}`).value;
+                const memberShareObj = JSON.parse(shareRaw);
+                const res = await apiFetch(`${API_BASE}/api/governance/vote`, {
+                    method: 'POST',
+                    body: JSON.stringify({ proposalId, orgId: memberShareObj.x, memberShareObj })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                fetchGovernance();
+                showToast('MPC threshold share verified');
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        // Enterprise IAM & Audit Center
+        async function fetchSecurityCenter() {
+            try {
+                if (!currentIdentity) {
+                    const signInBtn = `<div class="console-box" style="display:flex;justify-content:space-between;align-items:center;"><span>Admin / Auditor session required for IAM &amp; audit logs.</span><button class="btn-action btn-accent" onclick="openAuthModal()">Sign In</button></div>`;
+                    document.getElementById('security-posture-box').textContent = 'Auditor / Admin authentication required.';
+                    document.getElementById('api-keys-list').innerHTML = signInBtn;
+                    document.getElementById('security-audit-log').innerHTML = signInBtn;
+                    return;
+                }
+
+                const postureRes = await apiFetch(`${API_BASE}/api/security/posture`, { silent401: true });
+                if (postureRes.ok) {
+                    const posture = await postureRes.json();
+                    document.getElementById('security-posture-box').textContent = JSON.stringify(posture, null, 2);
+                } else {
+                    document.getElementById('security-posture-box').textContent = 'AUDITOR or ADMIN role required to inspect posture.';
+                }
+
+                const keysRes = await apiFetch(`${API_BASE}/api/auth/keys`, { silent401: true });
+                if (keysRes.ok) {
+                    const keysData = await keysRes.json();
+                    document.getElementById('api-keys-list').innerHTML = keysData.keys.map(k => `
+                        <div class="threat-item">
+                            <div class="threat-item-top">
+                                <span class="threat-id">${escapeHtml(k.keyId)} · ${escapeHtml(k.role)}</span>
+                                <span class="tag-pill">${k.active ? 'ACTIVE' : 'REVOKED'}</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                                <span style="font-size:12px;">${escapeHtml(k.name)} <span style="color:var(--text-muted);font-family:var(--font-mono);font-size:10px;">(${k.expiresAt ? 'Exp ' + k.expiresAt.slice(0, 10) : 'No Expiry'})</span></span>
+                                ${k.active ? `<div style="display:flex;gap:6px;"><button class="btn-action" onclick="rotateScopedKey('${escapeHtml(k.keyId)}')">Rotate</button><button class="btn-action" onclick="revokeScopedKey('${escapeHtml(k.keyId)}')">Revoke</button></div>` : ''}
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    document.getElementById('api-keys-list').innerHTML = '<div class="console-box">ADMIN role required to inspect key registry.</div>';
+                }
+
+                const auditRes = await apiFetch(`${API_BASE}/api/security/audit`, { silent401: true });
+                if (auditRes.ok) {
+                    const auditData = await auditRes.json();
+                    document.getElementById('audit-event-count').textContent = auditData.count;
+                    document.getElementById('security-audit-log').innerHTML = auditData.events.map(ev => `
+                        <div class="console-box" style="font-size:10px;padding:6px 8px;">[${ev.timestamp.slice(11, 19)}] ${escapeHtml(ev.eventType)} · ${escapeHtml(ev.id)}</div>
+                    `).join('');
+                } else {
+                    document.getElementById('security-audit-log').innerHTML = '<div class="console-box">AUDITOR or ADMIN role required to inspect audit trail.</div>';
+                }
+            } catch (e) {
+                console.warn('Security center fetch skipped until Admin sign-in.');
+            }
+        }
+
+        async function issueScopedKey() {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/auth/keys`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        name: document.getElementById('new-key-name').value || 'SOC Service Key',
+                        role: document.getElementById('new-key-role').value,
+                        ttlDays: parseInt(document.getElementById('new-key-ttl')?.value || '90', 10)
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                const box = document.getElementById('newly-issued-key-box');
+                box.classList.remove('hidden');
+                box.textContent = `KEY CREATED (Store securely - shown once):\n${data.key.rawKey}\nExpires: ${data.key.expiresAt || 'Never'}`;
+                fetchSecurityCenter();
+                showToast('New API key provisioned');
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function rotateScopedKey(keyId) {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/auth/keys/${keyId}/rotate`, { method: 'POST', body: '{}' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                const box = document.getElementById('newly-issued-key-box');
+                box.classList.remove('hidden');
+                box.textContent = `KEY ROTATED (${keyId} revoked -> ${data.newKey.keyId}):\n${data.newKey.rawKey}\nExpires: ${data.newKey.expiresAt || 'Never'}`;
+                fetchSecurityCenter();
+                showToast(`Rotated ${keyId}`);
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function fetchConsortiumAndReputation() {
+            if (!currentIdentity) return;
+            try {
+                const [memRes, repRes] = await Promise.all([
+                    apiFetch(`${API_BASE}/api/consortium/members`, { silent401: true }),
+                    apiFetch(`${API_BASE}/api/reputation/leaderboard`, { silent401: true })
+                ]);
+                const repData = await repRes.json();
+                const memData = await memRes.json();
+                const box = document.getElementById('consortium-rep-container');
+                if (!box) return;
+                const board = repData.leaderboard || [];
+                box.innerHTML = `<div style="font-size:10px;font-family:var(--font-mono);color:var(--text-muted);">Active Root: ${escapeHtml((memData.root || '').slice(0, 20))}... (${memData.members?.length || 0} enrolled)</div>`
+                    + (board.length === 0 ? '<div class="console-box">No reputation records.</div>' : board.map(m => `
+                        <div class="threat-item">
+                            <div class="threat-item-top">
+                                <span class="threat-id">Org #${escapeHtml(m.orgId)} · ${escapeHtml(m.name)}</span>
+                                <span class="tag-pill">${escapeHtml(m.reputation)} pts · ${escapeHtml(m.stake)} ETH · ${escapeHtml(m.status)}</span>
+                            </div>
+                        </div>
+                    `).join(''));
+            } catch (e) { console.error(e); }
+        }
+
+        async function enrollConsortiumMember() {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/consortium/enroll`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        orgId: document.getElementById('enroll-org-id').value.trim(),
+                        name: document.getElementById('enroll-org-name').value.trim(),
+                        commitment: document.getElementById('enroll-org-commit').value.trim()
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                showToast(`Enrolled ${data.member.name}`);
+                fetchConsortiumAndReputation();
+                fetchStatus();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function fetchStorageVault() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/storage/list`, { silent401: true });
+                const data = await res.json();
+                const box = document.getElementById('storage-vault-list');
+                if (!box) return;
+                box.innerHTML = (data.records || []).length === 0
+                    ? '<div class="console-box">No encrypted forensic bundles pinned.</div>'
+                    : data.records.map(r => `
+                        <div class="threat-item">
+                            <div class="threat-item-top">
+                                <span class="threat-id">${escapeHtml(r.contentTitle)} (${r.encryptedSizeBytes}B)</span>
+                                <button class="btn-action" onclick="retrieveStorageBundleUI('${escapeHtml(r.cid)}')">Decrypt</button>
+                            </div>
+                            <div style="font-size:10px;font-family:var(--font-mono);color:var(--text-muted);">${escapeHtml(r.cid)}</div>
+                        </div>
+                    `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function pinEncryptedBundleUI() {
+            try {
+                const rawJson = document.getElementById('vault-pin-json').value.trim();
+                const bundleObject = JSON.parse(rawJson || '{}');
+                const res = await apiFetch(`${API_BASE}/api/storage/pin`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        title: document.getElementById('vault-pin-title').value.trim(),
+                        threatId: document.getElementById('vault-pin-threat').value.trim(),
+                        bundleObject
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                showToast(`Pinned encrypted bundle ${data.cid.slice(0, 14)}...`);
+                fetchStorageVault();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function retrieveStorageBundleUI(cid) {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/storage/retrieve/${encodeURIComponent(cid)}`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                document.getElementById('modal-title').textContent = `Decrypted Forensic Bundle — ${cid.slice(0, 18)}...`;
+                const box = document.createElement('div');
+                box.className = 'console-box';
+                box.textContent = JSON.stringify(data.data, null, 2);
+                const mc = document.getElementById('modal-content');
+                mc.innerHTML = '';
+                mc.appendChild(box);
+                const modal = document.getElementById('inspect-modal');
+                if (!modal.open) modal.showModal();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function verifyAuditHashChain() {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/security/audit/verify`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                showToast(data.valid ? `Audit chain valid (${data.chainedEvents} chained events)` : `Chain broken at line ${data.brokenAtLine}`, data.valid ? 'success' : 'error');
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function showNodeMetricsModal() {
+            try {
+                const [hzRes, rzRes, mRes] = await Promise.all([
+                    fetch(`${API_BASE}/healthz`),
+                    fetch(`${API_BASE}/readyz`),
+                    apiFetch(`${API_BASE}/metrics`)
+                ]);
+                const hz = await hzRes.json();
+                const rz = await rzRes.json();
+                const metricsText = await mRes.text();
+                document.getElementById('modal-title').textContent = 'K8s Probes & Prometheus Telemetry';
+                const box = document.createElement('div');
+                box.className = 'console-box';
+                box.textContent = `GET /healthz: ${JSON.stringify(hz)}\nGET /readyz:  ${JSON.stringify(rz)}\n\n${metricsText}`;
+                const mc = document.getElementById('modal-content');
+                mc.innerHTML = '';
+                mc.appendChild(box);
+                const modal = document.getElementById('inspect-modal');
+                if (!modal.open) modal.showModal();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function revokeScopedKey(keyId) {
+            try {
+                const res = await apiFetch(`${API_BASE}/api/auth/keys/${encodeURIComponent(keyId)}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                showToast(`Revoked ${keyId}`);
+                fetchSecurityCenter();
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function generatePoEProof() {
+            const box = document.getElementById('bounty-console-result');
+            box.textContent = 'Executing Circuit 5 PoE prover...';
+            try {
+                const res = await apiFetch(`${API_BASE}/api/bounty/prove-exploit`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        targetSoftware: document.getElementById('bounty-target-sw').value,
+                        vulnerabilityType: document.getElementById('bounty-vuln-type').value,
+                        severity: document.getElementById('bounty-severity').value,
+                        exploitPayloadSha256: document.getElementById('bounty-sha256').value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                box.textContent = `[✓] Verified (${data.verifyTimeMs}ms) · Nullifier: ${data.bountyEscrowNullifier.slice(0, 24)}...`;
+            } catch (e) { box.textContent = `[!] ${e.message}`; }
+        }
+
+        // PQC Logic
+        async function fetchPQCKeyring() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/pqc/keyring`, { silent401: true });
+                const data = await res.json();
+                document.getElementById('pqc-keyring-container').innerHTML = data.keyring.map(k => `
+                    <div class="threat-item">
+                        <div class="threat-item-top"><span class="threat-id">${escapeHtml(k.orgId)}</span><span class="tag-pill">${escapeHtml(k.status)}</span></div>
+                        <div style="font-size:12px;font-weight:600;">${escapeHtml(k.alias)}</div>
+                        <div style="font-size:10px;font-family:var(--font-mono);color:var(--text-muted);">${escapeHtml(k.publicKeyFingerprint)}</div>
+                    </div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function fetchPQCAttestations() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/pqc/attestations`, { silent401: true });
+                const data = await res.json();
+                document.getElementById('pqc-attest-count').textContent = data.totalAttestations;
+                document.getElementById('pqc-feed-container').innerHTML = data.attestations.length === 0 ? 'No PQC attestations yet.' : data.attestations.map(a => `
+                    <div class="console-box" style="font-size:10.5px;">${escapeHtml(a.attestationId)} · ${escapeHtml(a.orgAlias)}\nML-DSA-87: ${escapeHtml(String(a.pqcSignature || '').slice(0, 32))}... (${Number(a.signatureLengthBytes) || 0} bytes)</div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function signPQCAttestation() {
+            const box = document.getElementById('pqc-attestation-result');
+            try {
+                const res = await apiFetch(`${API_BASE}/api/pqc/sign`, {
+                    method: 'POST',
+                    body: JSON.stringify({ orgId: document.getElementById('pqc-org-select').value })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                box.textContent = `[✓] Signed with ML-DSA-87 (${data.attestation.signatureLengthBytes} bytes)\nVerified: ${data.verification.verified} · ${data.verification.quantumSecurityLevel}`;
+                fetchPQCAttestations();
+            } catch (e) { box.textContent = `[!] ${e.message}`; }
+        }
+
+        async function auditPQCPosture() {
+            const box = document.getElementById('pqc-attestation-result');
+            try {
+                const res = await apiFetch(`${API_BASE}/api/pqc/audit`);
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                box.textContent = JSON.stringify(data, null, 2);
+            } catch (e) { box.textContent = `[!] ${e.message}`; }
+        }
+
+        // Graph Topology Canvas (Strictly Charcoal, Dusty Purple, Gold)
+        let graphData = { nodes: [], edges: [] };
+        let highlightedPath = [];
+        let animFrameId = null;
+
+        function populateAttackPathSelectors(nodes) {
+            const startSel = document.getElementById('path-start');
+            const targetSel = document.getElementById('path-target');
+            if (!startSel || !targetSel || !Array.isArray(nodes) || nodes.length === 0) return;
+            const prevStart = startSel.value;
+            const prevTarget = targetSel.value;
+            const optionsHtml = nodes.map(n => `<option value="${escapeHtml(n.id)}">[${escapeHtml(n.type)}] ${escapeHtml(n.label || n.id)}</option>`).join('');
+            startSel.innerHTML = optionsHtml;
+            targetSel.innerHTML = optionsHtml;
+            if (nodes.some(n => n.id === prevStart)) startSel.value = prevStart;
+            if (nodes.some(n => n.id === prevTarget)) targetSel.value = prevTarget;
+            else if (nodes.some(n => n.id === 'TECH-T1486')) targetSel.value = 'TECH-T1486';
+        }
+
+        async function fetchThreatGraph() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/graph/topology`, { silent401: true });
+                const data = await res.json();
+                graphData = data.topology || { nodes: [], edges: [] };
+                populateAttackPathSelectors(graphData.nodes);
+                document.getElementById('val-graph-nodes').textContent = data.totalNodes;
+                document.getElementById('val-graph-edges').textContent = data.totalEdges;
+                document.getElementById('val-graph-linchpin').textContent = data.centrality?.linchpinNode?.label || 'None';
+                document.getElementById('centrality-ranking-container').innerHTML = (data.centrality?.topCentralNodes || []).map((n, i) => `
+                    <div class="threat-item"><div class="threat-item-top"><span>#${i + 1} ${escapeHtml(n.label)}</span><span class="tag-pill">Deg ${n.degree}</span></div></div>
+                `).join('');
+                initTopologyCanvas();
+            } catch (e) { console.error(e); }
+        }
+
+        function initTopologyCanvas() {
+            const canvas = document.getElementById('topology-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            const cols = {
+                ACTOR: w * 0.12,
+                IOC: w * 0.28,
+                CANARY: w * 0.42,
+                TECHNIQUE: w * 0.56,
+                THREAT: w * 0.74,
+                DEFENSE: w * 0.89
+            };
+            const counts = { ACTOR: 0, IOC: 0, CANARY: 0, TECHNIQUE: 0, THREAT: 0, DEFENSE: 0 };
+            const totals = {};
+            graphData.nodes.forEach(n => {
+                const t = n.type || 'TECHNIQUE';
+                totals[t] = (totals[t] || 0) + 1;
+            });
+            graphData.nodes.forEach(n => {
+                const t = n.type || 'TECHNIQUE';
+                const c = counts[t] || 0;
+                counts[t] = c + 1;
+                const tot = totals[t] || 1;
+                n.x = (cols[t] || w * 0.5) + Math.sin(c * 1.4) * 14;
+                n.y = 26 + ((c + 1) * ((h - 46) / (tot + 1)));
+            });
+
+            if (animFrameId) cancelAnimationFrame(animFrameId);
+            let time = 0;
+            function render() {
+                if (document.getElementById('view-graph')?.classList.contains('hidden')) {
+                    animFrameId = null;
+                    return;
+                }
+                time += 0.02;
+                ctx.clearRect(0, 0, w, h);
+                graphData.edges.forEach(e => {
+                    const a = graphData.nodes.find(n => n.id === e.from);
+                    const b = graphData.nodes.find(n => n.id === e.to);
+                    if (!a || !b) return;
+                    const hi = highlightedPath.includes(e.from) && highlightedPath.includes(e.to);
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.strokeStyle = hi ? '#f9c04b' : 'rgba(113, 97, 130, 0.28)';
+                    ctx.lineWidth = hi ? 2.4 : 1;
+                    ctx.stroke();
+                    if (hi) {
+                        const t = (Math.sin(time * 3) + 1) / 2;
+                        ctx.beginPath();
+                        ctx.arc(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, 3.5, 0, Math.PI * 2);
+                        ctx.fillStyle = '#fed574';
+                        ctx.fill();
+                    }
+                });
+                graphData.nodes.forEach(n => {
+                    const hi = highlightedPath.includes(n.id);
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, hi ? 7 : 5, 0, Math.PI * 2);
+                    ctx.fillStyle = (n.type === 'TECHNIQUE' || n.type === 'IOC') ? '#716182' : (n.type === 'DEFENSE' ? '#fed574' : '#f9c04b');
+                    ctx.fill();
+                    ctx.font = hi ? 'bold 10px monospace' : '9px monospace';
+                    ctx.fillStyle = hi ? '#f7f4ed' : '#a99ab8';
+                    ctx.fillText((n.id || '').replace(/^(TECH|ACTOR|THREAT|CANARY|IOC)-/, ''), n.x + 8, n.y + 3);
+                });
+                animFrameId = requestAnimationFrame(render);
+            }
+            render();
+        }
+
+        function resetGraphHighlight() {
+            highlightedPath = [];
+            const box = document.getElementById('path-results-box');
+            if (box) box.textContent = '';
+        }
+
+        async function findAttackPathUI() {
+            const box = document.getElementById('path-results-box');
+            const startId = document.getElementById('path-start').value;
+            const targetId = document.getElementById('path-target').value;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/graph/attack-path`, {
+                    method: 'POST',
+                    body: JSON.stringify({ startId, targetId })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                highlightedPath = data.pathFound ? data.path.map(p => p.id) : [];
+                box.textContent = data.pathFound
+                    ? data.path.map(p => p.label || p.id).join(' -> ')
+                    : 'No path under 4 hops found.';
+            } catch (e) { box.textContent = `[!] ${e.message}`; }
+        }
+
+        async function fetchMitreMatrix() {
+            if (!currentIdentity) return;
+            try {
+                const res = await apiFetch(`${API_BASE}/api/mitre/v15-matrix`, { silent401: true });
+                const data = await res.json();
+                document.getElementById('mitre-matrix-container').innerHTML = data.tactics.map(t => `
+                    <div class="threat-item">
+                        <div class="threat-item-top"><strong>${t.tacticCode}. ${escapeHtml(t.name)}</strong><span class="tag-pill">${escapeHtml(t.heatLevel)} (${t.totalHits})</span></div>
+                    </div>
+                `).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        // Bootstrap
+        (async function bootstrapDashboard() {
+            const hashMatch = (window.location.hash || '').match(/^#tab-([a-z0-9-]+)$/i);
+            if (hashMatch && document.getElementById(`tab-${hashMatch[1]}`)) {
+                switchTab(hashMatch[1]);
+            }
+            await fetchStatus();
+            const isAuth = await checkAuthState();
+            if (isAuth) {
+                await loadAllAuthenticatedTelemetry();
+            }
+            setInterval(fetchStatus, 8000);
+        })();
+    </script>
+</body>
+</html>
